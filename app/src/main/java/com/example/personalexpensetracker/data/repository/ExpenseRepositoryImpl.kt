@@ -9,6 +9,10 @@ class ExpenseRepositoryImpl(private val expenseDao: ExpenseDao) : ExpenseReposit
         return expenseDao.insertExpense(expense)
     }
 
+    override suspend fun insertExpenses(expenses: List<Expense>) {
+        expenseDao.insertExpenses(expenses)
+    }
+
     override suspend fun updateExpense(expense: Expense) {
         expenseDao.updateExpense(expense)
     }

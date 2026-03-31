@@ -10,6 +10,11 @@ interface ExpenseRepository {
     suspend fun addExpense(expense: Expense): Long
 
     /**
+     * Insert multiple expenses at once
+     */
+    suspend fun insertExpenses(expenses: List<Expense>)
+
+    /**
      * Update an existing expense
      */
     suspend fun updateExpense(expense: Expense)
