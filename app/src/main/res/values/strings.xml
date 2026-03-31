@@ -100,8 +100,24 @@
     <string name="back">Back</string>
     <string name="currency">₫</string>
     
-    <!-- Error Messages -->
-    <string name="error_network">Network error</string>
-    <string name="error_database">Database error</string>
-    <string name="error_unknown">Unknown error occurred</string>
-</resources>
+     <!-- Error Messages -->
+     <string name="error_network">Network error</string>
+     <string name="error_database">Database error</string>
+     <string name="error_unknown">Unknown error occurred</string>
+     
+     <!-- Onboarding Screen -->
+     <string name="onboard_skip">Skip</string>
+     <string name="onboard_title">Take Control of Your Finances</string>
+     <string name="onboard_description">Track expenses, organize by category, and see clear insights — all in one beautiful, simple app.</string>
+     <string name="onboard_hero_icon_description">Wallet icon representing financial control</string>
+     <string name="onboard_feature_1_title">Quick Expense Entry</string>
+     <string name="onboard_feature_1_icon_description">Plus circle icon for quick addition</string>
+     <string name="onboard_feature_2_title">Custom Categories</string>
+     <string name="onboard_feature_2_icon_description">Category icon for organizing expenses</string>
+     <string name="onboard_feature_3_title">Smart Charts &amp; Reports</string>
+     <string name="onboard_feature_3_icon_description">Pie chart icon for analytics</string>
+     <string name="onboard_get_started">Get Started</string>
+     <string name="onboard_progress_step_1">Step 1 of 3</string>
+     <string name="onboard_progress_step_2">Step 2 of 3</string>
+     <string name="onboard_progress_step_3">Step 3 of 3</string>
+ </resources>

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface"
+    android:fitsSystemWindows="true">
+
+    <!-- Skip Button Header -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_lg">
+
+        <Button
+            android:id="@+id/skip_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:text="@string/onboard_skip"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="@dimen/text_md"
+            android:textStyle="bold"
+            android:paddingHorizontal="@dimen/spacing_lg"
+            android:paddingVertical="@dimen/spacing_sm"
+            android:background="?attr/selectableItemBackground"
+            android:fontFamily="sans-serif-medium"
+            style="@style/Widget.MaterialComponents.Button.TextButton" />
+
+    </FrameLayout>
+
+    <!-- Main Content (Centered) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingHorizontal="@dimen/spacing_lg">
+
+        <!-- Hero Icon -->
+        <ImageView
+            android:id="@+id/hero_icon"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_marginBottom="@dimen/spacing_xl"
+            android:contentDescription="@string/onboard_hero_icon_description"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_wallet_primary"
+            android:tint="@color/primary" />
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/onboard_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_md"
+            android:text="@string/onboard_title"
+            android:textColor="@color/on_surface"
+            android:textSize="@dimen/text_4xl"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:fontFamily="sans-serif-condensed"
+            android:lineSpacingMultiplier="1.2" />
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/onboard_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_2xl"
+            android:text="@string/onboard_description"
+            android:textColor="@color/on_surface_variant"
+            android:textSize="@dimen/text_lg"
+            android:gravity="center"
+            android:fontFamily="sans-serif"
+            android:lineSpacingMultiplier="1.4"
+            android:maxWidth="320dp" />
+
+    </LinearLayout>
+
+    <!-- Feature List -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_lg"
+        android:layout_marginBottom="@dimen/spacing_2xl">
+
+        <!-- Feature 1: Quick Expense Entry -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_xl">
+
+            <!-- Feature Icon Container -->
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="@dimen/spacing_lg"
+                android:background="@drawable/shape_feature_icon_bg">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/onboard_feature_1_icon_description"
+                    android:src="@drawable/ic_add_circle"
+                    android:scaleType="centerInside"
+                    android:tint="@color/primary" />
+
+            </FrameLayout>
+
+            <!-- Feature Text -->
+            <TextView
+                android:id="@+id/onboard_feature_1_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/onboard_feature_1_title"
+                android:textColor="@color/on_surface"
+                android:textSize="@dimen/text_lg"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+        </LinearLayout>
+
+        <!-- Feature 2: Custom Categories -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="@dimen/spacing_xl">
+
+            <!-- Feature Icon Container -->
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="@dimen/spacing_lg"
+                android:background="@drawable/shape_feature_icon_bg">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/onboard_feature_2_icon_description"
+                    android:src="@drawable/ic_category"
+                    android:scaleType="centerInside"
+                    android:tint="@color/primary" />
+
+            </FrameLayout>
+
+            <!-- Feature Text -->
+            <TextView
+                android:id="@+id/onboard_feature_2_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/onboard_feature_2_title"
+                android:textColor="@color/on_surface"
+                android:textSize="@dimen/text_lg"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+        </LinearLayout>
+
+        <!-- Feature 3: Smart Charts & Reports -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Feature Icon Container -->
+            <FrameLayout
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="@dimen/spacing_lg"
+                android:background="@drawable/shape_feature_icon_bg">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/onboard_feature_3_icon_description"
+                    android:src="@drawable/ic_pie_chart"
+                    android:scaleType="centerInside"
+                    android:tint="@color/primary" />
+
+            </FrameLayout>
+
+            <!-- Feature Text -->
+            <TextView
+                android:id="@+id/onboard_feature_3_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/onboard_feature_3_title"
+                android:textColor="@color/on_surface"
+                android:textSize="@dimen/text_lg"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Footer with Button and Progress Indicators -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/spacing_lg"
+        android:paddingBottom="@dimen/spacing_2xl">
+
+        <!-- Get Started Button -->
+        <Button
+            android:id="@+id/get_started_button"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:text="@string/onboard_get_started"
+            android:textColor="@color/on_primary"
+            android:textSize="@dimen/text_lg"
+            android:textStyle="bold"
+            android:backgroundTint="@color/primary"
+            android:layout_marginBottom="@dimen/spacing_lg"
+            android:fontFamily="sans-serif-medium"
+            style="@style/Widget.MaterialComponents.Button" />
+
+        <!-- Progress Indicators -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:spacing="@dimen/spacing_sm">
+
+            <!-- Active Indicator (Step 1) -->
+            <View
+                android:layout_width="24dp"
+                android:layout_height="4dp"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:background="@drawable/shape_progress_indicator_active"
+                android:contentDescription="@string/onboard_progress_step_1" />
+
+            <!-- Inactive Indicator (Step 2) -->
+            <View
+                android:layout_width="8dp"
+                android:layout_height="4dp"
+                android:layout_marginEnd="@dimen/spacing_sm"
+                android:background="@drawable/shape_progress_indicator_inactive"
+                android:contentDescription="@string/onboard_progress_step_2" />
+
+            <!-- Inactive Indicator (Step 3) -->
+            <View
+                android:layout_width="8dp"
+                android:layout_height="4dp"
+                android:background="@drawable/shape_progress_indicator_inactive"
+                android:contentDescription="@string/onboard_progress_step_3" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
