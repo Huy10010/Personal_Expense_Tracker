@@ -6,24 +6,126 @@
     android:orientation="vertical"
     android:background="@color/background">
 
+    <!-- Top App Bar with Menu, Search, and Filter -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/topAppBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/app_bar_height"
+        android:background="@color/primary"
+        android:elevation="@dimen/elevation_level_3">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingEnd="@dimen/spacing_lg">
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/nav_home"
+                android:textColor="@color/white"
+                android:textSize="@dimen/text_2xl"
+                android:textStyle="bold" />
+
+            <!-- Menu Button -->
+            <ImageButton
+                android:id="@+id/menuButton"
+                android:layout_width="@dimen/icon_lg"
+                android:layout_height="@dimen/icon_lg"
+                android:src="@drawable/ic_menu"
+                android:contentDescription="@string/menu"
+                android:background="?attr/selectableItemBackground"
+                android:scaleType="centerInside" />
+
+            <!-- Search Button -->
+            <ImageButton
+                android:id="@+id/searchButton"
+                android:layout_width="@dimen/icon_lg"
+                android:layout_height="@dimen/icon_lg"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:src="@drawable/ic_search"
+                android:contentDescription="@string/home_search"
+                android:background="?attr/selectableItemBackground"
+                android:scaleType="centerInside" />
+
+            <!-- Filter Button -->
+            <ImageButton
+                android:id="@+id/filterButton"
+                android:layout_width="@dimen/icon_lg"
+                android:layout_height="@dimen/icon_lg"
+                android:layout_marginStart="@dimen/spacing_md"
+                android:src="@drawable/ic_filter"
+                android:contentDescription="@string/filter"
+                android:background="?attr/selectableItemBackground"
+                android:scaleType="centerInside" />
+
+        </LinearLayout>
+
+    </androidx.appcompat.widget.Toolbar>
+
+    <!-- Scrollable Content Area -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/spacing_lg">
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingEnd="@dimen/spacing_lg"
+            android:paddingTop="@dimen/spacing_lg"
+            android:paddingBottom="@dimen/spacing_lg">
 
-            <!-- Total Spent Card -->
+            <!-- Search Input Field -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/searchInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_lg"
+                app:startIconDrawable="@drawable/ic_search"
+                app:hintTextColor="@color/text_secondary"
+                app:boxBackgroundColor="@color/surface_variant"
+                android:hint="@string/home_search">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Category Filter Chips (HorizontalScrollView) -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_lg"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/chipContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingEnd="@dimen/spacing_lg" />
+
+            </HorizontalScrollView>
+
+            <!-- Hero Total Spent Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/card_height"
                 android:layout_marginBottom="@dimen/spacing_lg"
                 app:cardBackgroundColor="@color/primary"
                 app:cardCornerRadius="@dimen/radius_lg"
-                app:cardElevation="4dp">
+                app:cardElevation="@dimen/elevation_level_3">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -62,9 +164,10 @@
                         android:layout_marginTop="@dimen/spacing_sm" />
 
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Recent Expenses Section -->
+            <!-- Recent Expenses Section Header -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -114,6 +217,7 @@
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
         </LinearLayout>
+
     </ScrollView>
 
     <!-- FAB for Adding Expense -->

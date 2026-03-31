@@ -10,6 +10,7 @@
     
     <!-- Home Screen -->
     <string name="home_total_spent">Total Spent</string>
+    <string name="home_search">Search expenses</string>
     <string name="home_today">Today</string>
     <string name="home_this_week">This Week</string>
     <string name="home_this_month">This Month</string>
@@ -84,6 +85,8 @@
     <string name="delete">Delete</string>
     <string name="edit">Edit</string>
     <string name="save">Save</string>
+    <string name="menu">Menu</string>
+    <string name="filter">Filter</string>
     <string name="loading">Loading…</string>
     <string name="error">Error</string>
     <string name="success">Success</string>
