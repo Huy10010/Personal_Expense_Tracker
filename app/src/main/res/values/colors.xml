@@ -2,6 +2,7 @@
 <resources>
     <!-- Primary Colors - Botanical Teal -->
     <color name="primary">#036b61</color>
+    <color name="on_primary">#FFFFFF</color>
     <color name="primary_dark">#024d46</color>
     <color name="primary_light">#05a89d</color>
     
@@ -50,6 +51,7 @@
     
     <!-- Material Design 3 - Surface & Container Colors -->
     <color name="surface_container">#F5EEE9</color>
+    <color name="surface_container_low">#F9F5F0</color>
     <color name="surface_container_high">#EFE8E0</color>
     <color name="secondary_container">#FFE8D6</color>
     

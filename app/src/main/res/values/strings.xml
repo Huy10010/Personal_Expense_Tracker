@@ -19,7 +19,7 @@
     <string name="home_add_first">Add your first expense to get started</string>
     <string name="home_recent_expenses">Recent Expenses</string>
     
-    <!-- Add Expense Screen -->
+     <!-- Add Expense Screen -->
     <string name="add_title">Add Expense</string>
     <string name="add_amount">Amount</string>
     <string name="add_amount_hint">0.00</string>
@@ -28,10 +28,12 @@
     <string name="add_category">Category</string>
     <string name="add_category_hint">Select a category</string>
     <string name="add_date">Date</string>
+    <string name="add_time">Time</string>
     <string name="add_note">Note (Optional)</string>
     <string name="add_note_hint">Add any notes here</string>
     <string name="add_submit">Save Expense</string>
     <string name="add_cancel">Cancel</string>
+    <string name="add_transaction_context">TRANSACTION CONTEXT</string>
     <string name="add_success">Expense added successfully</string>
     <string name="add_error">Failed to add expense</string>
     <string name="add_validation_amount">Amount is required</string>

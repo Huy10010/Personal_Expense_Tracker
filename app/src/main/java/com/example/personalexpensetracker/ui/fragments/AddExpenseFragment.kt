@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -43,14 +44,19 @@ class AddExpenseFragment : Fragment() {
         val factory = AddExpenseViewModelFactory(app.expenseRepository, app.categoryRepository)
         viewModel = ViewModelProvider(this, factory).get(AddExpenseViewModel::class.java)
         
-        // Setup category spinner
+        // Setup category grid
         viewModel.uiState.observe(viewLifecycleOwner) { state ->
-            setupCategorySpinner(state.categories)
+            setupCategoryGrid(state.categories)
         }
         
-        // Set up date picker
-        binding.etDate.setOnClickListener {
+        // Set up date picker button
+        binding.btnDate.setOnClickListener {
             showDatePicker()
+        }
+        
+        // Set up time picker button (optional)
+        binding.btnTime.setOnClickListener {
+            showTimePicker()
         }
         
         // Amount input
@@ -71,17 +77,6 @@ class AddExpenseFragment : Fragment() {
             override fun afterTextChanged(s: android.text.Editable?) {}
         })
         
-        // Category spinner listener
-        binding.spinnerCategory.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: android.widget.AdapterView<*>?, view: View?, position: Int, id: Long) {
-                val state = viewModel.uiState.value ?: return
-                if (position < state.categories.size) {
-                    viewModel.updateSelectedCategory(state.categories[position])
-                }
-            }
-            override fun onNothingSelected(parent: android.widget.AdapterView<*>?) {}
-        }
-        
         // Save button
         binding.btnSave.setOnClickListener {
             viewModel.addExpense()
@@ -92,8 +87,8 @@ class AddExpenseFragment : Fragment() {
             findNavController().navigateUp()
         }
         
-        // Back button
-        binding.btnBack.setOnClickListener {
+        // Top app bar navigation
+        binding.topAppBar.setNavigationOnClickListener {
             findNavController().navigateUp()
         }
         
@@ -113,18 +108,32 @@ class AddExpenseFragment : Fragment() {
             }
         }
         
-        // Set initial date
+        // Set initial date and time
         updateDateDisplay()
+        updateTimeDisplay()
     }
 
-    private fun setupCategorySpinner(categories: List<Category>) {
-        val adapter = ArrayAdapter(
-            requireContext(),
-            android.R.layout.simple_spinner_item,
-            categories.map { it.name }
-        )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spinnerCategory.adapter = adapter
+    private fun setupCategoryGrid(categories: List<Category>) {
+        binding.categoryGrid.removeAllViews()
+        
+        for (category in categories) {
+            val button = android.widget.Button(requireContext()).apply {
+                text = category.name
+                layoutParams = android.widget.GridLayout.LayoutParams().apply {
+                    width = 0
+                    height = android.widget.GridLayout.LayoutParams.WRAP_CONTENT
+                    columnSpec = android.widget.GridLayout.spec(
+                        android.widget.GridLayout.UNDEFINED,
+                        1f
+                    )
+                    setMargins(8, 8, 8, 8)
+                }
+                setOnClickListener {
+                    viewModel.updateSelectedCategory(category)
+                }
+            }
+            binding.categoryGrid.addView(button)
+        }
     }
 
     private fun showDatePicker() {
@@ -136,7 +145,9 @@ class AddExpenseFragment : Fragment() {
         val datePickerDialog = DatePickerDialog(
             requireContext(),
             { _, selectedYear, selectedMonth, selectedDay ->
-                val newDate = LocalDateTime.of(selectedYear, selectedMonth + 1, selectedDay, 0, 0)
+                val newDate = LocalDateTime.of(selectedYear, selectedMonth + 1, selectedDay, 
+                    viewModel.uiState.value?.selectedDate?.hour ?: 0,
+                    viewModel.uiState.value?.selectedDate?.minute ?: 0)
                 viewModel.updateSelectedDate(newDate)
                 updateDateDisplay()
             },
@@ -145,10 +156,33 @@ class AddExpenseFragment : Fragment() {
         datePickerDialog.show()
     }
 
+    private fun showTimePicker() {
+        val calendar = Calendar.getInstance()
+        val hour = calendar.get(Calendar.HOUR_OF_DAY)
+        val minute = calendar.get(Calendar.MINUTE)
+        
+        android.app.TimePickerDialog(
+            requireContext(),
+            { _, selectedHour, selectedMinute ->
+                val state = viewModel.uiState.value ?: return@TimePickerDialog
+                val newDate = state.selectedDate.withHour(selectedHour).withMinute(selectedMinute)
+                viewModel.updateSelectedDate(newDate)
+                updateTimeDisplay()
+            },
+            hour, minute, true
+        ).show()
+    }
+
     private fun updateDateDisplay() {
         val state = viewModel.uiState.value ?: return
         val formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy")
-        binding.etDate.setText(state.selectedDate.format(formatter))
+        binding.btnDate.text = state.selectedDate.format(formatter)
+    }
+
+    private fun updateTimeDisplay() {
+        val state = viewModel.uiState.value ?: return
+        val formatter = DateTimeFormatter.ofPattern("HH:mm")
+        binding.btnTime.text = state.selectedDate.format(formatter)
     }
 
     override fun onDestroyView() {
