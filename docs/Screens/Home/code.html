@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Expenses Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-high": "#e2eae8",
+                        "inverse-primary": "#9ff2e4",
+                        "outline-variant": "#abb4b2",
+                        "on-primary": "#e2fff9",
+                        "error-dim": "#67040d",
+                        "error": "#a83836",
+                        "surface-container": "#e9efed",
+                        "on-tertiary-fixed": "#1b3e50",
+                        "on-surface-variant": "#58615f",
+                        "secondary-fixed": "#cee8df",
+                        "on-tertiary-container": "#2f5064",
+                        "surface-bright": "#f7faf8",
+                        "inverse-surface": "#0b0f0e",
+                        "on-tertiary": "#f4f9ff",
+                        "surface-variant": "#dbe4e2",
+                        "on-secondary-fixed-variant": "#486059",
+                        "on-background": "#2c3433",
+                        "surface-tint": "#036b61",
+                        "primary": "#036b61",
+                        "on-error-container": "#6e0a12",
+                        "outline": "#747d7b",
+                        "error-container": "#fa746f",
+                        "tertiary-fixed": "#bcdff6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#aed1e8",
+                        "surface-container-highest": "#dbe4e2",
+                        "tertiary-container": "#bcdff6",
+                        "on-primary-container": "#005c54",
+                        "secondary-container": "#cee8df",
+                        "primary-fixed-dim": "#91e3d6",
+                        "on-tertiary-fixed-variant": "#395a6e",
+                        "inverse-on-surface": "#9a9e9c",
+                        "primary-dim": "#005e55",
+                        "on-secondary": "#e4fff5",
+                        "surface-container-low": "#f0f5f3",
+                        "on-secondary-fixed": "#2c443e",
+                        "background": "#f7faf8",
+                        "tertiary-dim": "#36576b",
+                        "on-surface": "#2c3433",
+                        "surface-dim": "#d3dcda",
+                        "primary-container": "#9ff2e4",
+                        "on-primary-fixed-variant": "#00675d",
+                        "secondary-fixed-dim": "#c0dad1",
+                        "on-primary-fixed": "#004841",
+                        "tertiary": "#426377",
+                        "on-secondary-container": "#3f5650",
+                        "surface": "#f7faf8",
+                        "secondary-dim": "#405851",
+                        "secondary": "#4c645d",
+                        "on-error": "#fff7f6",
+                        "primary-fixed": "#9ff2e4"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tonal-elevation { background-image: linear-gradient(rgba(3, 107, 97, 0.05), rgba(3, 107, 97, 0.05)); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 bg-[#f7faf8] dark:bg-slate-900 flex items-center justify-between w-full px-6 py-4">
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-[#e9efed] dark:hover:bg-slate-800 transition-colors active:scale-95 active:duration-150">
+<span class="material-symbols-outlined text-[#036b61] dark:text-[#4db6ac]">menu</span>
+</button>
+<h1 class="font-headline text-2xl font-bold tracking-tight text-[#036b61] dark:text-[#4db6ac]">Expenses</h1>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#e9efed] dark:hover:bg-slate-800 transition-colors active:scale-95 active:duration-150">
+<span class="material-symbols-outlined text-[#036b61] dark:text-[#4db6ac]">search</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#e9efed] dark:hover:bg-slate-800 transition-colors active:scale-95 active:duration-150">
+<span class="material-symbols-outlined text-[#036b61] dark:text-[#4db6ac]">tune</span>
+</button>
+</div>
+</header>
+<main class="px-6 space-y-6 max-w-2xl mx-auto">
+<!-- Search Bar -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-full py-4 pl-12 pr-6 text-on-surface placeholder:text-outline focus:ring-2 focus:ring-primary transition-all" placeholder="Search expenses..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex overflow-x-auto gap-2 hide-scrollbar -mx-6 px-6 pb-2">
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary font-medium flex-shrink-0">All</button>
+<button class="px-5 py-2 rounded-lg border border-outline-variant text-on-surface-variant font-medium flex-shrink-0 hover:bg-surface-container transition-colors">Food</button>
+<button class="px-5 py-2 rounded-lg border border-outline-variant text-on-surface-variant font-medium flex-shrink-0 hover:bg-surface-container transition-colors">Transport</button>
+<button class="px-5 py-2 rounded-lg border border-outline-variant text-on-surface-variant font-medium flex-shrink-0 hover:bg-surface-container transition-colors">Entertainment</button>
+<button class="px-5 py-2 rounded-lg border border-outline-variant text-on-surface-variant font-medium flex-shrink-0 hover:bg-surface-container transition-colors">Utilities</button>
+<button class="px-5 py-2 rounded-lg border border-outline-variant text-on-surface-variant font-medium flex-shrink-0 hover:bg-surface-container transition-colors">Health</button>
+</div>
+<!-- Hero Balance Card -->
+<section class="bg-surface-container rounded-xl p-6 relative overflow-hidden tonal-elevation">
+<div class="relative z-10">
+<p class="text-on-surface-variant font-medium mb-1">Total spent for Last 7 days</p>
+<h2 class="font-headline text-4xl font-extrabold tracking-tight text-primary">₫1,250,000</h2>
+</div>
+<div class="absolute -right-4 -bottom-4 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
+</section>
+<!-- Expense List Groups -->
+<div class="space-y-8">
+<!-- Group: Today -->
+<section>
+<div class="sticky top-20 bg-surface/95 backdrop-blur-sm z-30 py-2 mb-2">
+<h3 class="font-headline font-bold text-sm uppercase tracking-widest text-outline">Today</h3>
+</div>
+<div class="space-y-1">
+<!-- List Item 1 -->
+<div class="relative overflow-hidden group">
+<!-- Reveal Action -->
+<div class="absolute inset-0 bg-error flex items-center justify-end px-6 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">delete</span>
+</div>
+<!-- Main Content -->
+<div class="relative bg-surface p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div class="flex-grow">
+<p class="font-headline font-bold text-on-surface">Artisan Bakery</p>
+<p class="text-sm text-outline">Sourdough &amp; Coffee</p>
+</div>
+<p class="font-headline font-bold text-error">-₫120,000</p>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="relative bg-surface p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">directions_bus</span>
+</div>
+<div class="flex-grow">
+<p class="font-headline font-bold text-on-surface">Grab Transit</p>
+<p class="text-sm text-outline">Work commute</p>
+</div>
+<p class="font-headline font-bold text-error">-₫45,000</p>
+</div>
+</div>
+</section>
+<!-- Group: Yesterday -->
+<section>
+<div class="sticky top-20 bg-surface/95 backdrop-blur-sm z-30 py-2 mb-2">
+<h3 class="font-headline font-bold text-sm uppercase tracking-widest text-outline">Yesterday</h3>
+</div>
+<div class="space-y-1">
+<div class="relative bg-surface p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div class="flex-grow">
+<p class="font-headline font-bold text-on-surface">Electric Bill</p>
+<p class="text-sm text-outline">Monthly recurring</p>
+</div>
+<p class="font-headline font-bold text-error">-₫850,000</p>
+</div>
+<div class="relative bg-surface p-4 flex items-center gap-4 hover:bg-surface-container-low transition-colors rounded-lg cursor-pointer">
+<div class="w-12 h-12 rounded-lg bg-secondary-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">movie</span>
+</div>
+<div class="flex-grow">
+<p class="font-headline font-bold text-on-surface">Cinema City</p>
+<p class="text-sm text-outline">The Last Dance</p>
+</div>
+<p class="font-headline font-bold text-error">-₫150,000</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-primary text-on-primary rounded-xl shadow-lg flex items-center justify-center hover:opacity-90 active:scale-90 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#ffffff]/85 dark:bg-slate-900/85 backdrop-blur-md shadow-[0_-4px_24px_rgba(0,0,0,0.04)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center bg-[#cee8df] dark:bg-[#036b61]/30 text-[#036b61] dark:text-[#4db6ac] rounded-xl px-5 py-1 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#5c6361] dark:text-slate-500 hover:opacity-80 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase mt-1">Analytics</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#5c6361] dark:text-slate-500 hover:opacity-80 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase mt-1">Profile</span>
+</a>
+</nav>
+<!-- Delete Alert Dialog (Hidden State) -->
+<div class="fixed inset-0 z-[100] bg-inverse-surface/40 flex items-center justify-center px-6 pointer-events-none opacity-0 transition-opacity">
+<div class="bg-surface-container-lowest rounded-xl p-6 max-w-sm w-full shadow-2xl">
+<h4 class="font-headline text-xl font-bold mb-3">Delete expense?</h4>
+<p class="text-on-surface-variant mb-6">Are you sure you want to permanently remove this transaction from your history?</p>
+<div class="flex justify-end gap-3">
+<button class="px-4 py-2 text-primary font-bold rounded-lg hover:bg-primary/5 transition-colors">Cancel</button>
+<button class="px-5 py-2 bg-error text-on-error font-bold rounded-lg hover:opacity-90 transition-colors">Delete</button>
+</div>
+</div>
+</div>
+</body></html>

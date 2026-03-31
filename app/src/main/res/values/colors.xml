@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors - Botanical Teal -->
+    <color name="primary">#036b61</color>
+    <color name="primary_dark">#024d46</color>
+    <color name="primary_light">#05a89d</color>
+    
+    <!-- Secondary Colors -->
+    <color name="secondary">#FF6B35</color>
+    <color name="secondary_dark">#E55100</color>
+    <color name="secondary_light">#FFB26A</color>
+    
+    <!-- Surface & Background -->
+    <color name="surface">#FFFBF8</color>
+    <color name="surface_variant">#F5EEE9</color>
+    <color name="background">#FFFFFF</color>
+    
+    <!-- Alias names for consistency -->
+    <color name="color_background">#FFFFFF</color>
+    <color name="color_surface">#FFFBF8</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#1C1B1F</color>
+    <color name="text_secondary">#49454E</color>
+    <color name="text_tertiary">#79747E</color>
+    <color name="text_light">#F5EEE9</color>
+    
+    <!-- Alias names for consistency -->
+    <color name="color_text_primary">#1C1B1F</color>
+    <color name="color_text_secondary">#49454E</color>
+    
+    <!-- Category Colors -->
+    <color name="category_food">#FF6B6B</color>
+    <color name="category_transport">#4ECDC4</color>
+    <color name="category_entertainment">#FFE66D</color>
+    <color name="category_utilities">#95E1D3</color>
+    <color name="category_healthcare">#F38181</color>
+    <color name="category_shopping">#AA96DA</color>
+    <color name="category_other">#CCCCCC</color>
+    
+    <!-- Semantic Colors -->
+    <color name="success">#2ECC71</color>
+    <color name="warning">#F39C12</color>
+    <color name="error">#E74C3C</color>
+    <color name="info">#3498DB</color>
+    
+    <!-- Divider & Borders -->
+    <color name="divider">#E0E0E0</color>
+    <color name="border">#D0D0D0</color>
+    
+    <!-- Legacy colors (kept for compatibility) -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

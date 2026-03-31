@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Precision Ledger - Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#d3dcda",
+                        "primary-fixed-dim": "#91e3d6",
+                        "inverse-on-surface": "#9a9e9c",
+                        "on-tertiary-container": "#2f5064",
+                        "on-surface": "#2c3433",
+                        "on-secondary-fixed": "#2c443e",
+                        "secondary-fixed": "#cee8df",
+                        "on-background": "#2c3433",
+                        "inverse-surface": "#0b0f0e",
+                        "tertiary-fixed-dim": "#aed1e8",
+                        "surface-container-highest": "#dbe4e2",
+                        "surface": "#f7faf8",
+                        "on-primary-fixed": "#004841",
+                        "error": "#a83836",
+                        "tertiary": "#426377",
+                        "on-primary": "#e2fff9",
+                        "surface-container-low": "#f0f5f3",
+                        "on-primary-container": "#005c54",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#f4f9ff",
+                        "surface-bright": "#f7faf8",
+                        "surface-container-high": "#e2eae8",
+                        "on-surface-variant": "#58615f",
+                        "on-secondary-fixed-variant": "#486059",
+                        "error-container": "#fa746f",
+                        "on-primary-fixed-variant": "#00675d",
+                        "surface-tint": "#036b61",
+                        "primary-container": "#9ff2e4",
+                        "secondary": "#4c645d",
+                        "on-error-container": "#6e0a12",
+                        "outline": "#747d7b",
+                        "on-tertiary-fixed": "#1b3e50",
+                        "tertiary-container": "#bcdff6",
+                        "on-tertiary-fixed-variant": "#395a6e",
+                        "tertiary-dim": "#36576b",
+                        "primary": "#036b61",
+                        "surface-container": "#e9efed",
+                        "inverse-primary": "#9ff2e4",
+                        "on-secondary-container": "#3f5650",
+                        "on-error": "#fff7f6",
+                        "on-secondary": "#e4fff5",
+                        "background": "#f7faf8",
+                        "primary-dim": "#005e55",
+                        "secondary-container": "#cee8df",
+                        "tertiary-fixed": "#bcdff6",
+                        "secondary-fixed-dim": "#c0dad1",
+                        "surface-variant": "#dbe4e2",
+                        "error-dim": "#67040d",
+                        "outline-variant": "#abb4b2",
+                        "primary-fixed": "#9ff2e4",
+                        "secondary-dim": "#405851"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7faf8;
+            color: #2c3433;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body selection:bg-primary-container">
+<!-- TopAppBar -->
+<header class="bg-[#f7faf8] dark:bg-slate-900 flex justify-between items-center px-6 py-4 w-full sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<button class="hover:bg-[#e9efed] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#036b61] dark:text-teal-400">menu</span>
+</button>
+<h1 class="font-headline font-bold text-xl text-[#2c3433] dark:text-slate-100">Analytics</h1>
+</div>
+<button class="hover:bg-[#e9efed] dark:hover:bg-slate-800 transition-colors active:scale-95 duration-200 p-2 rounded-full">
+<span class="material-symbols-outlined text-[#036b61] dark:text-teal-400">account_circle</span>
+</button>
+</header>
+<main class="px-6 pb-32 max-w-3xl mx-auto space-y-8">
+<!-- Segmented Button -->
+<div class="flex w-full rounded-full border border-outline-variant overflow-hidden">
+<button class="flex-1 py-2 text-sm font-medium bg-secondary-container text-on-secondary-container transition-colors">7 Days</button>
+<button class="flex-1 py-2 text-sm font-medium hover:bg-surface-container transition-colors border-l border-outline-variant text-on-surface-variant">30 Days</button>
+<button class="flex-1 py-2 text-sm font-medium hover:bg-surface-container transition-colors border-l border-outline-variant text-on-surface-variant">All Time</button>
+</div>
+<!-- Tonal Hero Card -->
+<section class="bg-primary rounded-xl p-8 text-on-primary relative overflow-hidden shadow-xl shadow-primary/10">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-dim opacity-50 rounded-full -mr-16 -mt-16"></div>
+<p class="text-sm font-label opacity-90 mb-1">Total Spending</p>
+<h2 class="font-headline text-4xl font-extrabold tracking-tight mb-2">₫4,520,000</h2>
+<div class="flex items-center gap-1 text-primary-fixed">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-sm font-medium">+12% vs last period</span>
+</div>
+</section>
+<!-- Bento Grid Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Category Breakdown (Donut Placeholder) -->
+<section class="bg-surface-container-low rounded-xl p-6 flex flex-col items-center">
+<h3 class="font-headline font-bold text-on-surface self-start mb-6">Category Breakdown</h3>
+<div class="relative w-40 h-40 mb-6">
+<!-- SVG Donut Chart -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#cee8df" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#036b61" stroke-dasharray="40 60" stroke-dashoffset="0" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#426377" stroke-dasharray="25 75" stroke-dashoffset="-40" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#a83836" stroke-dasharray="20 80" stroke-dashoffset="-65" stroke-width="3"></circle>
+<circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#abb4b2" stroke-dasharray="15 85" stroke-dashoffset="-85" stroke-width="3"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-xs text-on-surface-variant font-label">Top</span>
+<span class="font-bold text-primary">Food</span>
+</div>
+</div>
+<div class="w-full space-y-3">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-on-surface">Food</span>
+</div>
+<span class="font-medium text-on-surface">40% • ₫1.8M</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-on-surface">Transport</span>
+</div>
+<span class="font-medium text-on-surface">25% • ₫1.1M</span>
+</div>
+</div>
+</section>
+<!-- Daily Trends (Bar Chart) -->
+<section class="bg-surface-container-low rounded-xl p-6">
+<h3 class="font-headline font-bold text-on-surface mb-6">Daily Trends</h3>
+<div class="flex items-end justify-between h-40 gap-2 mb-2">
+<div class="flex-1 bg-primary/20 rounded-t-full h-[40%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-primary/20 rounded-t-full h-[65%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-primary/20 rounded-t-full h-[85%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-primary rounded-t-full h-[100%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-full h-[55%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-primary/20 rounded-t-full h-[30%] transition-all hover:bg-primary"></div>
+<div class="flex-1 bg-primary/20 rounded-t-full h-[70%] transition-all hover:bg-primary"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label text-on-surface-variant uppercase tracking-wider">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</section>
+</div>
+<!-- Top Spending Section -->
+<section class="space-y-4">
+<h3 class="font-headline font-bold text-on-surface text-lg">Top Spending</h3>
+<div class="bg-surface-container-low rounded-xl overflow-hidden divide-y divide-outline-variant/10">
+<!-- Item 1 -->
+<div class="p-5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container">restaurant</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Food &amp; Dining</h4>
+<p class="text-xs text-on-surface-variant font-label">12 transactions</p>
+</div>
+</div>
+<span class="font-headline font-bold text-on-surface">₫1,800,000</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[40%]"></div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">directions_car</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Transportation</h4>
+<p class="text-xs text-on-surface-variant font-label">8 transactions</p>
+</div>
+</div>
+<span class="font-headline font-bold text-on-surface">₫1,100,000</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[25%]"></div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-5 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">movie</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Entertainment</h4>
+<p class="text-xs text-on-surface-variant font-label">4 transactions</p>
+</div>
+</div>
+<span class="font-headline font-bold text-on-surface">₫900,000</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[20%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Insights Banner -->
+<section class="bg-tertiary-container/30 border border-tertiary/10 p-6 rounded-xl flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary mt-0.5">lightbulb</span>
+<div class="space-y-1">
+<h4 class="font-bold text-on-tertiary-fixed text-sm">Spending Insight</h4>
+<p class="text-sm text-on-tertiary-fixed-variant leading-relaxed">
+                    You spent 15% more on <span class="font-bold">Dining</span> than last week. Consider home cooking twice more this week to save ~₫300,000.
+                </p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#ffffff]/85 dark:bg-slate-900/85 backdrop-blur-md z-50 shadow-2xl dark:shadow-none">
+<button class="flex flex-col items-center justify-center text-[#2c3433] dark:text-slate-400 opacity-60 px-5 py-2 hover:opacity-100 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-inter text-[11px] font-medium tracking-wide">Ledger</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-[#cee8df] dark:bg-teal-900/40 text-[#036b61] dark:text-teal-200 rounded-2xl px-5 py-2 hover:opacity-100 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-inter text-[11px] font-medium tracking-wide">Analytics</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#2c3433] dark:text-slate-400 opacity-60 px-5 py-2 hover:opacity-100 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">pie_chart</span>
+<span class="font-inter text-[11px] font-medium tracking-wide">Budget</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#2c3433] dark:text-slate-400 opacity-60 px-5 py-2 hover:opacity-100 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-inter text-[11px] font-medium tracking-wide">Profile</span>
+</button>
+</nav>
+</body></html>

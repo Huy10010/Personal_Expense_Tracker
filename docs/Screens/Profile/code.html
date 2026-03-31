@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Precision Ledger - Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed": "#2c443e",
+              "surface-container-highest": "#dbe4e2",
+              "surface-bright": "#f7faf8",
+              "error-container": "#fa746f",
+              "surface-container-high": "#e2eae8",
+              "inverse-on-surface": "#9a9e9c",
+              "surface-tint": "#036b61",
+              "on-secondary-container": "#3f5650",
+              "error-dim": "#67040d",
+              "surface-variant": "#dbe4e2",
+              "secondary": "#4c645d",
+              "primary-container": "#9ff2e4",
+              "on-surface": "#2c3433",
+              "on-primary": "#e2fff9",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary": "#f4f9ff",
+              "on-surface-variant": "#58615f",
+              "on-error": "#fff7f6",
+              "tertiary-fixed": "#bcdff6",
+              "surface-container-low": "#f0f5f3",
+              "secondary-fixed-dim": "#c0dad1",
+              "outline": "#747d7b",
+              "on-primary-fixed-variant": "#00675d",
+              "primary-dim": "#005e55",
+              "outline-variant": "#abb4b2",
+              "on-tertiary-fixed-variant": "#395a6e",
+              "on-error-container": "#6e0a12",
+              "secondary-container": "#cee8df",
+              "surface-container": "#e9efed",
+              "tertiary-fixed-dim": "#aed1e8",
+              "tertiary-dim": "#36576b",
+              "on-secondary-fixed-variant": "#486059",
+              "surface-dim": "#d3dcda",
+              "on-secondary": "#e4fff5",
+              "on-primary-fixed": "#004841",
+              "tertiary-container": "#bcdff6",
+              "secondary-fixed": "#cee8df",
+              "primary": "#036b61",
+              "inverse-primary": "#9ff2e4",
+              "on-tertiary-fixed": "#1b3e50",
+              "surface": "#f7faf8",
+              "inverse-surface": "#0b0f0e",
+              "tertiary": "#426377",
+              "primary-fixed-dim": "#91e3d6",
+              "background": "#f7faf8",
+              "on-background": "#2c3433",
+              "error": "#a83836",
+              "on-tertiary-container": "#2f5064",
+              "on-primary-container": "#005c54",
+              "primary-fixed": "#9ff2e4",
+              "secondary-dim": "#405851"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      }
+      .ledger-mask {
+        mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#f7faf8] dark:bg-slate-900 w-full top-0 sticky z-40">
+<div class="flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="text-[#036b61] dark:text-[#52b2a6] active:scale-95 duration-200 hover:bg-[#e9efed] dark:hover:bg-slate-800 p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-['Manrope'] font-bold text-xl tracking-tight text-[#036b61] dark:text-[#52b2a6]">Profile</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-[#036b61] dark:text-[#52b2a6] p-2 hover:bg-[#e9efed] rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</header>
+<main class="px-4 py-6 max-w-2xl mx-auto space-y-8">
+<!-- Profile Hero Section (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="md:col-span-2 bg-primary rounded-xl p-6 text-on-primary shadow-sm flex flex-col justify-between min-h-[160px] relative overflow-hidden">
+<div class="relative z-10">
+<p class="font-label text-sm opacity-80 mb-1">Account Holder</p>
+<h2 class="font-headline text-2xl font-extrabold tracking-tight">Alex Sterling</h2>
+<p class="font-body text-sm opacity-90 mt-1">Premium Member • Since 2023</p>
+</div>
+<div class="relative z-10 mt-4">
+<div class="inline-flex items-center gap-2 bg-primary-dim/30 px-3 py-1 rounded-full border border-on-primary/10">
+<span class="material-symbols-outlined text-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-xs font-medium">Verified Identity</span>
+</div>
+</div>
+<!-- Abstract Texture -->
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-6 flex flex-col items-center justify-center text-center">
+<div class="w-16 h-16 rounded-full bg-secondary-container mb-3 flex items-center justify-center border-2 border-surface">
+<img alt="User Profile" class="rounded-full" data-alt="professional portrait of a young man with a friendly expression in a modern office setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ9wXbd0WotSef7d_DLhft3J4JP5A2Q91l4NJFfOCrKbPp6cnmqFfXu4Jz5zIapVkynslXpt3SfQiRvBP3jqcdjlUHTZi9M-v2TEisd2oGEFJ2SdOmc-oQcdlUaZJjaA4UR9dTSO57AD-jr3UYvfwObwYRrz_5lfGmutZhztvw2SPmW9w3k7ThlrXc26crjqiAvAC1HmffUMnzerUcr7eRAoKiacmc-Sn1EOyFNqpMpsrrB_23ly2BH8LE7rQ3Lsu7SbI3Zo84WCLR"/>
+</div>
+<button class="text-primary font-label text-xs font-semibold hover:underline">Edit Avatar</button>
+</div>
+</section>
+<!-- Settings List Container -->
+<section class="bg-surface-container-low rounded-xl overflow-hidden shadow-sm">
+<div class="px-6 py-4 border-b border-outline-variant/10">
+<h3 class="font-headline font-bold text-on-surface-variant text-sm tracking-wider uppercase">Application Settings</h3>
+</div>
+<!-- ListItem 1: App Version -->
+<div class="flex items-center justify-between px-6 py-5 bg-surface-container-lowest hover:bg-surface-container transition-colors cursor-default">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+</div>
+<div>
+<p class="font-headline font-semibold text-on-surface">App version</p>
+<p class="font-body text-xs text-on-surface-variant">Stable build</p>
+</div>
+</div>
+<span class="font-label text-sm font-bold text-primary bg-primary-container px-2 py-0.5 rounded">1.0.0</span>
+</div>
+<div class="h-[1px] bg-outline-variant/15 mx-6"></div>
+<!-- ListItem 2: Export JSON -->
+<button class="w-full flex items-center justify-between px-6 py-5 bg-surface-container-lowest hover:bg-surface-container transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/50 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</div>
+<div class="text-left">
+<p class="font-headline font-semibold text-on-surface">Export data as JSON</p>
+<p class="font-body text-xs text-on-surface-variant">Save all expenses to file</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</button>
+<div class="h-[1px] bg-outline-variant/15 mx-6"></div>
+<!-- ListItem 4: Settings -->
+<button class="w-full flex items-center justify-between px-6 py-5 bg-surface-container-lowest hover:bg-surface-container transition-all active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</div>
+<div class="text-left">
+<p class="font-headline font-semibold text-on-surface">Settings</p>
+<p class="font-body text-xs text-on-surface-variant italic">Coming soon</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="lock_clock">lock_clock</span>
+</button>
+<div class="h-[1px] bg-outline-variant/15 mx-6"></div>
+<!-- ListItem 3: Clear Data (Danger Zone) -->
+<button class="w-full flex items-center justify-between px-6 py-5 bg-surface-container-lowest hover:bg-error-container/10 transition-all active:scale-[0.99] group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-error-container/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="delete_forever">delete_forever</span>
+</div>
+<div class="text-left">
+<p class="font-headline font-semibold text-error">Clear all data</p>
+<p class="font-body text-xs text-on-surface-variant">Permanent destructive action</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error/40 group-hover:text-error transition-colors" data-icon="warning">warning</span>
+</button>
+</section>
+<!-- Simulated AlertDialog (Absolute Positioned for UI representation) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-inverse-surface/40 backdrop-blur-sm pointer-events-none opacity-0">
+<div class="bg-surface-container-lowest w-full max-w-sm rounded-xl p-6 shadow-xl pointer-events-auto">
+<h4 class="font-headline text-xl font-bold text-on-surface mb-3">Delete all data?</h4>
+<p class="font-body text-on-surface-variant text-sm mb-6 leading-relaxed">This cannot be undone. All your local ledger history, category breakdowns, and exported files references will be permanently removed.</p>
+<div class="flex justify-end gap-3">
+<button class="px-4 py-2 text-primary font-label font-bold text-sm hover:bg-primary-container/20 rounded-lg transition-colors">Cancel</button>
+<button class="px-4 py-2 bg-error text-on-error font-label font-bold text-sm rounded-lg shadow-sm hover:bg-error-dim transition-colors">Delete</button>
+</div>
+</div>
+</div>
+<!-- Simulated Snackbar (Bottom) -->
+<div class="fixed bottom-28 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md pointer-events-none">
+<div class="bg-inverse-surface text-inverse-on-surface flex items-center justify-between px-4 py-3 rounded-lg shadow-lg opacity-95">
+<span class="text-sm font-medium">Exported successfully</span>
+<button class="text-primary-container text-xs font-bold uppercase tracking-wider ml-4 pointer-events-auto">Dismiss</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#ffffff]/85 dark:bg-slate-900/85 backdrop-blur-md rounded-t-[24px] shadow-[0_-8px_24px_rgba(44,52,51,0.06)] border-t-[0.5px] border-[#abb4b2]/15">
+<button class="flex flex-col items-center justify-center text-[#abb4b2] dark:text-slate-500 px-5 py-2 hover:text-[#036b61] dark:hover:text-[#52b2a6] transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#abb4b2] dark:text-slate-500 px-5 py-2 hover:text-[#036b61] dark:hover:text-[#52b2a6] transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long">receipt_long</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Ledger</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#abb4b2] dark:text-slate-500 px-5 py-2 hover:text-[#036b61] dark:hover:text-[#52b2a6] transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1" data-icon="insights">insights</span>
+<span class="font-['Inter'] text-[11px] font-medium tracking-wide">Insights</span>
+</button>
+<!-- Active: Profile -->
+<button class="flex flex-col items-center justify-center bg-[#cee8df] dark:bg-[#036b61]/30 text-[#036b61] dark:text-[#52b2a6] rounded-[16px] px-5 py-2 transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined mb-1" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-['Inter'] text-[11px] font-bold tracking-wide">Profile</span>
+</button>
+</nav>
+</body></html>
