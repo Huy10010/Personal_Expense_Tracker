@@ -419,7 +419,107 @@ docs/
 
 ---
 
-## 🔗 Cross-Reference Guide
+## 🛠️ Developer Resources
+
+### 👨‍💻 **DEVELOPER_MANUAL.md** - Complete Developer Guide
+**Purpose:** Comprehensive guide for all development activities  
+**Audience:** Developers, Contributors, Technical Leads  
+**File Size:** ~29 KB (1,177 lines)
+
+**Contains:**
+- ✅ Getting Started & Setup Instructions
+- ✅ Complete Project Structure with Tree View
+- ✅ All 4 Core Features Explained
+- ✅ Step-by-Step Development Workflow
+- ✅ Database Models & Operations
+- ✅ Repository Patterns & APIs
+- ✅ UI Components & Navigation
+- ✅ ViewModel & State Management
+- ✅ Debugging & Troubleshooting Guide
+- ✅ Build & Deployment Procedures
+- ✅ Code Style & Best Practices
+- ✅ 15+ Common Development Tasks
+- ✅ 50+ Code Examples
+- ✅ Quick Reference Sections
+
+**When to Read:**
+- First day on the project
+- Starting to implement features
+- Encountering issues/bugs
+- Looking up API reference
+- Reviewing code standards
+- Setting up development environment
+
+**Quick Navigation:**
+| Section | Content |
+|---------|---------|
+| 1-2 | Setup & introduction |
+| 3-5 | Project structure & features |
+| 6-10 | Development & architecture |
+| 11-13 | Debugging & deployment |
+| 14-15 | Common tasks & reference |
+
+**Best For:**
+- ✅ New developers joining team
+- ✅ Implementing new features
+- ✅ Debugging issues
+- ✅ Learning project architecture
+- ✅ Code review preparation
+- ✅ Student learning Android
+
+---
+
+## 🧪 Testing & Data
+
+### **TEST_DATA_GENERATION.md** - Test Data Guide
+**Purpose:** Generate realistic test data (40+ days of expenses)  
+**File Size:** ~6 KB
+
+**Key Features:**
+- Generate 60-80 expenses across 8 categories
+- Realistic random amounts ($5-$1000)
+- 40 days of data in one click
+- UI method: Profile → "Generate test data (40 days)"
+- Programmatic method available
+- Support for custom date ranges
+
+**Quick Start:**
+```
+Profile Tab → "Generate test data (40 days)" → Done!
+```
+
+---
+
+### **FOREIGN_KEY_FIX.md** - Known Issues & Solutions
+**Purpose:** Document & solution for foreign key constraints  
+**File Size:** ~3 KB
+
+**Covers:**
+- Foreign key constraint error explanation
+- Root cause analysis
+- How it was fixed
+- Data flow diagrams
+- Prevention strategies
+
+---
+
+## 📚 All Documents at a Glance
+
+| # | Document | Purpose | Size | Audience |
+|---|----------|---------|------|----------|
+| 1 | 01_REQUIREMENTS.md | Feature requirements | 8.9K | PM, QA, Dev |
+| 2 | 02_TECHNICAL_DESIGN.md | Technical architecture | 13K | Dev, Architect |
+| 3 | 03_ARCHITECTURE.md | System design | 12K | Architect, Senior Dev |
+| 4 | 04_DESIGN_SPEC.md | UI/UX specifications | 17K | PM, Designer, Dev |
+| 5 | 05_IMPLEMENTATION_GUIDE.md | Code examples | 13K | Dev, Tech Lead |
+| 6 | 06_VERIFICATION_DOCS.md | Testing procedures | 8.0K | QA, Dev |
+| 👨‍💻 | **DEVELOPER_MANUAL.md** | **Complete dev guide** | **29K** | **All Developers** |
+| 🧪 | TEST_DATA_GENERATION.md | Test data creation | 6.3K | Dev, QA |
+| 🐛 | FOREIGN_KEY_FIX.md | Known issues | 2.9K | Dev |
+
+**Total:** 9 documents, 119 KB, 1,500+ lines
+
+---
 
 ### If you need to understand...
 
@@ -480,9 +580,11 @@ docs/
 - [06_VERIFICATION_DOCS.md](#6-06_verification_docsmd---testing--quality-assurance) - Acceptance criteria
 
 ### Developer
+- [DEVELOPER_MANUAL.md](#-developer_manualmd---complete-developer-guide) - **START HERE!**
 - [02_TECHNICAL_DESIGN.md](#2-02_technical_designmd---how-to-build-it) - Architecture
 - [05_IMPLEMENTATION_GUIDE.md](#5-05_implementation_guidemd---step-by-step-implementation) - Code examples
 - [03_ARCHITECTURE.md](#3-03_architecturemd---system-design-diagrams) - Data flow
+- [TEST_DATA_GENERATION.md](#test_data_generationmd---test-data-guide) - Test data
 
 ### QA / Test Engineer
 - [06_VERIFICATION_DOCS.md](#6-06_verification_docsmd---testing--quality-assurance) - Test strategy
@@ -531,7 +633,7 @@ docs/
 
 ---
 
-**Version:** 2.0  
+**Version:** 2.1  
 **Status:** Active  
-**Last Updated:** March 31, 2026  
-**Total Documentation:** 6 core documents (2,054 lines, 65 KB)
+**Last Updated:** April 1, 2026  
+**Total Documentation:** 9 documents (119 KB, 1,500+ lines)
