@@ -12,15 +12,16 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="79dp"
         android:orientation="horizontal"
-        android:padding="@dimen/spacing_lg"
+        android:paddingEnd="10dp"
+        android:padding="8dp"
         android:gravity="center_vertical">
 
         <!-- Category Icon Background -->
         <FrameLayout
-            android:layout_width="@dimen/icon_2xl"
-            android:layout_height="@dimen/icon_2xl"
+            android:layout_width="65dp"
+            android:layout_height="65dp"
             android:layout_marginEnd="@dimen/spacing_lg"
             android:background="@drawable/shape_category_icon"
             android:gravity="center">
@@ -29,6 +30,7 @@
                 android:id="@+id/ivCategoryIcon"
                 android:layout_width="@dimen/icon_lg"
                 android:layout_height="@dimen/icon_lg"
+                android:layout_gravity="center"
                 android:src="@drawable/ic_favorite"
                 app:tint="@color/primary"
                 android:scaleType="centerInside" />

@@ -11,14 +11,14 @@
         android:id="@+id/topAppBar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/app_bar_height"
-        android:background="@color/primary"
-        android:elevation="@dimen/elevation_level_3">
+        android:background="@color/white"
+>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="horizontal"
-            android:gravity="center_vertical"
+            android:gravity="center"
             android:paddingStart="@dimen/spacing_lg"
             android:paddingEnd="@dimen/spacing_lg">
 
@@ -26,43 +26,12 @@
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:gravity="left"
                 android:layout_weight="1"
                 android:text="@string/nav_home"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 android:textSize="@dimen/text_2xl"
                 android:textStyle="bold" />
-
-            <!-- Menu Button -->
-            <ImageButton
-                android:id="@+id/menuButton"
-                android:layout_width="@dimen/icon_lg"
-                android:layout_height="@dimen/icon_lg"
-                android:src="@drawable/ic_menu"
-                android:contentDescription="@string/menu"
-                android:background="?attr/selectableItemBackground"
-                android:scaleType="centerInside" />
-
-            <!-- Search Button -->
-            <ImageButton
-                android:id="@+id/searchButton"
-                android:layout_width="@dimen/icon_lg"
-                android:layout_height="@dimen/icon_lg"
-                android:layout_marginStart="@dimen/spacing_md"
-                android:src="@drawable/ic_search"
-                android:contentDescription="@string/home_search"
-                android:background="?attr/selectableItemBackground"
-                android:scaleType="centerInside" />
-
-            <!-- Filter Button -->
-            <ImageButton
-                android:id="@+id/filterButton"
-                android:layout_width="@dimen/icon_lg"
-                android:layout_height="@dimen/icon_lg"
-                android:layout_marginStart="@dimen/spacing_md"
-                android:src="@drawable/ic_filter"
-                android:contentDescription="@string/filter"
-                android:background="?attr/selectableItemBackground"
-                android:scaleType="centerInside" />
 
         </LinearLayout>
 
@@ -83,23 +52,6 @@
             android:paddingTop="@dimen/spacing_lg"
             android:paddingBottom="@dimen/spacing_lg">
 
-            <!-- Search Input Field -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/searchInput"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_lg"
-                app:startIconDrawable="@drawable/ic_search"
-                app:hintTextColor="@color/text_secondary"
-                app:boxBackgroundColor="@color/surface_variant"
-                android:hint="@string/home_search">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="text" />
-
-            </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Category Filter Chips (HorizontalScrollView) -->
             <HorizontalScrollView
@@ -121,15 +73,18 @@
             <!-- Hero Total Spent Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/card_height"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
                 android:layout_marginBottom="@dimen/spacing_lg"
-                app:cardBackgroundColor="@color/primary"
+                app:cardBackgroundColor="#2F2762"
                 app:cardCornerRadius="@dimen/radius_lg"
                 app:cardElevation="@dimen/elevation_level_3">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:paddingStart="30dp"
+                    android:layout_height="120dp"
                     android:orientation="vertical"
                     android:gravity="center"
                     android:padding="@dimen/spacing_lg">
@@ -138,9 +93,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/home_total_spent"
-                        android:textColor="@color/text_light"
-                        android:textSize="@dimen/text_md"
-                        android:gravity="center" />
+                        android:textColor="#ECEBF1"
+                        android:textSize="15dp"
+                        android:gravity="left" />
 
                     <TextView
                         android:id="@+id/tvTotalSpent"
@@ -149,33 +104,41 @@
                         android:text="₫ 0"
                         android:textColor="@color/white"
                         android:textSize="@dimen/text_4xl"
-                        android:gravity="center"
+                        android:gravity="left"
                         android:layout_marginTop="@dimen/spacing_md"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/tvExpenseCount"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="0 expenses"
-                        android:textColor="@color/text_light"
-                        android:textSize="@dimen/text_sm"
-                        android:gravity="center"
-                        android:layout_marginTop="@dimen/spacing_sm" />
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Recent Expenses Section Header -->
-            <TextView
+            <!-- Recent Expenses Section Header with Count -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/home_recent_expenses"
-                android:textColor="@color/text_primary"
-                android:textSize="@dimen/text_lg"
-                android:textStyle="bold"
-                android:layout_marginBottom="@dimen/spacing_md" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="@dimen/spacing_md">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/home_recent_expenses"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_lg"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvExpenseCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 expenses"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_md" />
+
+            </LinearLayout>
 
             <!-- Empty State -->
             <LinearLayout
@@ -212,7 +175,9 @@
                 android:id="@+id/rvExpenses"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/spacing_md"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="20dp"
                 android:orientation="vertical"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
@@ -228,6 +193,7 @@
         android:layout_gravity="end|bottom"
         android:layout_margin="@dimen/spacing_lg"
         android:src="@drawable/ic_add"
-        app:backgroundTint="@color/primary" />
+        app:tint="@color/white"
+        app:backgroundTint="#4E61B6" />
 
 </LinearLayout>

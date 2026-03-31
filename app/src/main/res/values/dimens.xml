@@ -14,7 +14,7 @@
     <!-- Corner Radius -->
     <dimen name="radius_sm">4dp</dimen>
     <dimen name="radius_md">8dp</dimen>
-    <dimen name="radius_lg">12dp</dimen>
+    <dimen name="radius_lg">20dp</dimen>
     <dimen name="radius_xl">16dp</dimen>
     <dimen name="radius_2xl">24dp</dimen>
     
@@ -45,7 +45,7 @@
     <dimen name="chip_height">32dp</dimen>
     <dimen name="list_item_height">64dp</dimen>
     <dimen name="card_height">120dp</dimen>
-    <dimen name="bottom_nav_height">56dp</dimen>
+    <dimen name="bottom_nav_height">70dp</dimen>
     
     <!-- Icon Sizes -->
     <dimen name="icon_xs">16dp</dimen>
