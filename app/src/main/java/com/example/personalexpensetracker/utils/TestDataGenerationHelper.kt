@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import android.widget.Toast
 import com.example.personalexpensetracker.data.models.ExpenseTestDataGenerator
+import com.example.personalexpensetracker.data.repository.CategoryRepository
 import com.example.personalexpensetracker.data.repository.ExpenseRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,7 @@ object TestDataGenerationHelper {
      */
     fun generateAndInsertTestData(
         expenseRepository: ExpenseRepository,
+        categoryRepository: CategoryRepository,
         context: Context,
         scope: CoroutineScope = CoroutineScope(Dispatchers.Main)
     ) {
@@ -31,8 +33,25 @@ object TestDataGenerationHelper {
             try {
                 Log.d(TAG, "Starting to generate test data for 40 days...")
                 
+                // First, get all available categories from database
+                val categories = categoryRepository.getAllCategories()
+                Log.d(TAG, "Found ${categories.size} categories: ${categories.map { it.name }}")
+                
+                if (categories.isEmpty()) {
+                    Log.e(TAG, "No categories found in database!")
+                    scope.launch(Dispatchers.Main) {
+                        Toast.makeText(
+                            context,
+                            "Error: No categories found. Please check database initialization.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                    return@launch
+                }
+                
                 // Generate 40 days of expenses (average 2-3 per day)
                 val testExpenses = ExpenseTestDataGenerator.generateExpensesForPastDays(
+                    categories = categories,
                     days = 40,
                     expensesPerDay = 2
                 )
@@ -71,6 +90,7 @@ object TestDataGenerationHelper {
      */
     fun generateAndInsertTestDataForDateRange(
         expenseRepository: ExpenseRepository,
+        categoryRepository: CategoryRepository,
         context: Context,
         startDate: LocalDateTime,
         endDate: LocalDateTime,
@@ -80,7 +100,13 @@ object TestDataGenerationHelper {
             try {
                 Log.d(TAG, "Starting to generate test data from $startDate to $endDate")
                 
+                val categories = categoryRepository.getAllCategories()
+                if (categories.isEmpty()) {
+                    throw IllegalArgumentException("No categories found in database")
+                }
+                
                 val testExpenses = ExpenseTestDataGenerator.generateExpensesForDateRange(
+                    categories = categories,
                     startDate = startDate,
                     endDate = endDate,
                     expensesPerDay = 2
@@ -119,13 +145,13 @@ object TestDataGenerationHelper {
     fun generateAndInsertExpensesByCategory(
         expenseRepository: ExpenseRepository,
         context: Context,
-        category: ExpenseTestDataGenerator.ExpenseCategory,
+        category: com.example.personalexpensetracker.data.models.Category,
         count: Int = 20,
         scope: CoroutineScope = CoroutineScope(Dispatchers.Main)
     ) {
         scope.launch(Dispatchers.IO) {
             try {
-                Log.d(TAG, "Generating $count test expenses for ${category.displayName}")
+                Log.d(TAG, "Generating $count test expenses for ${category.name}")
                 
                 val testExpenses = ExpenseTestDataGenerator.generateExpensesByCategory(
                     category = category,
@@ -135,12 +161,12 @@ object TestDataGenerationHelper {
                 
                 expenseRepository.insertExpenses(testExpenses)
                 
-                Log.d(TAG, "Successfully inserted ${testExpenses.size} test expenses for ${category.displayName}")
+                Log.d(TAG, "Successfully inserted ${testExpenses.size} test expenses for ${category.name}")
                 
                 scope.launch(Dispatchers.Main) {
                     Toast.makeText(
                         context,
-                        "✓ Generated $count expenses for ${category.displayName}",
+                        "✓ Generated $count expenses for ${category.name}",
                         Toast.LENGTH_LONG
                     ).show()
                 }

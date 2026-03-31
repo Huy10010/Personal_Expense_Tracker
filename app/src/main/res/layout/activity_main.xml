@@ -26,8 +26,15 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/bottom_nav_height"
         android:background="@color/surface"
-        app:itemIconTint="@color/primary"
-        app:itemTextColor="@color/text_primary"
-        app:menu="@menu/bottom_nav_menu" />
+        app:menu="@menu/bottom_nav_menu"
+
+        app:labelVisibilityMode="unlabeled"
+        app:itemTextColor="@android:color/transparent"
+
+        app:itemIconSize="24dp"
+        app:itemHorizontalTranslationEnabled="false"
+        app:itemIconTint="@color/bottom_nav_icon_tint"
+        app:itemRippleColor="@android:color/transparent"
+        app:itemBackground="@drawable/bottom_nav_item_background" />
 
 </LinearLayout>

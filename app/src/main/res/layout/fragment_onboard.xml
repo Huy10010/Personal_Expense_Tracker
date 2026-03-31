@@ -7,29 +7,6 @@
     android:background="@color/surface"
     android:fitsSystemWindows="true">
 
-    <!-- Skip Button Header -->
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:padding="@dimen/spacing_lg">
-
-        <Button
-            android:id="@+id/skip_button"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:text="@string/onboard_skip"
-            android:textColor="@color/on_surface_variant"
-            android:textSize="@dimen/text_md"
-            android:textStyle="bold"
-            android:paddingHorizontal="@dimen/spacing_lg"
-            android:paddingVertical="@dimen/spacing_sm"
-            android:background="?attr/selectableItemBackground"
-            android:fontFamily="sans-serif-medium"
-            style="@style/Widget.MaterialComponents.Button.TextButton" />
-
-    </FrameLayout>
-
     <!-- Main Content (Centered) -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -39,16 +16,6 @@
         android:gravity="center"
         android:paddingHorizontal="@dimen/spacing_lg">
 
-        <!-- Hero Icon -->
-        <ImageView
-            android:id="@+id/hero_icon"
-            android:layout_width="160dp"
-            android:layout_height="160dp"
-            android:layout_marginBottom="@dimen/spacing_xl"
-            android:contentDescription="@string/onboard_hero_icon_description"
-            android:scaleType="centerInside"
-            android:src="@drawable/ic_wallet_primary"
-            app:tint="@color/primary" />
 
         <!-- Title -->
         <TextView
@@ -148,7 +115,7 @@
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:contentDescription="@string/onboard_feature_2_icon_description"
-                    android:src="@drawable/ic_category"
+                    android:src="@drawable/ic_add"
                     android:scaleType="centerInside"
                     app:tint="@color/primary" />
 
@@ -187,7 +154,7 @@
                     android:layout_height="24dp"
                     android:layout_gravity="center"
                     android:contentDescription="@string/onboard_feature_3_icon_description"
-                    android:src="@drawable/ic_pie_chart"
+                    android:src="@drawable/ic_trending_up"
                     android:scaleType="centerInside"
                     app:tint="@color/primary" />
 
@@ -230,39 +197,6 @@
             android:layout_marginBottom="@dimen/spacing_lg"
             android:fontFamily="sans-serif-medium"
             style="@style/Widget.MaterialComponents.Button" />
-
-        <!-- Progress Indicators -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:spacing="@dimen/spacing_sm">
-
-            <!-- Active Indicator (Step 1) -->
-            <View
-                android:layout_width="24dp"
-                android:layout_height="4dp"
-                android:layout_marginEnd="@dimen/spacing_sm"
-                android:background="@drawable/shape_progress_indicator_active"
-                android:contentDescription="@string/onboard_progress_step_1" />
-
-            <!-- Inactive Indicator (Step 2) -->
-            <View
-                android:layout_width="8dp"
-                android:layout_height="4dp"
-                android:layout_marginEnd="@dimen/spacing_sm"
-                android:background="@drawable/shape_progress_indicator_inactive"
-                android:contentDescription="@string/onboard_progress_step_2" />
-
-            <!-- Inactive Indicator (Step 3) -->
-            <View
-                android:layout_width="8dp"
-                android:layout_height="4dp"
-                android:background="@drawable/shape_progress_indicator_inactive"
-                android:contentDescription="@string/onboard_progress_step_3" />
-
-        </LinearLayout>
 
     </LinearLayout>
 

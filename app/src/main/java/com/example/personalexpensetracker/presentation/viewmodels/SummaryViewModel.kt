@@ -12,10 +12,9 @@ import com.example.personalexpensetracker.data.repository.CategoryRepository
 import com.example.personalexpensetracker.data.repository.ExpenseRepository
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.YearMonth
-import java.time.format.DateTimeFormatter
+import java.time.temporal.TemporalAdjusters
 
 enum class SummaryPeriod {
     DAILY, WEEKLY, MONTHLY, YEARLY, ALL
@@ -34,6 +33,13 @@ data class SummaryUiState(
     val selectedPeriod: SummaryPeriod = SummaryPeriod.MONTHLY,
     val dailySpending: List<DailySpending> = emptyList(),
     val highestSpendingDay: DailySpending? = null,
+
+    // chart Mon..Sun tuần hiện tại
+    val weekAmountsMonToSun: List<Double> = List(7) { 0.0 },
+
+    // NEW: Top Spending = tổng tiền theo category (top 5)
+    val topSpending: List<CategorySpendingInfo> = emptyList(),
+
     val isLoading: Boolean = false,
     val error: String? = null
 )
@@ -42,12 +48,13 @@ class SummaryViewModel(
     private val expenseRepository: ExpenseRepository,
     private val categoryRepository: CategoryRepository
 ) : ViewModel() {
-    private val _uiState = MutableLiveData<SummaryUiState>(SummaryUiState())
+
+    private val _uiState = MutableLiveData(SummaryUiState())
     val uiState: LiveData<SummaryUiState> = _uiState
-    
-    private val _isLoading = MutableLiveData<Boolean>(false)
+
+    private val _isLoading = MutableLiveData(false)
     val isLoading: LiveData<Boolean> = _isLoading
-    
+
     private val _error = MutableLiveData<String?>(null)
     val error: LiveData<String?> = _error
 
@@ -62,10 +69,21 @@ class SummaryViewModel(
                 expenseRepository.getAllExpensesFlow()
                     .combine(categoryRepository.getAllCategoriesFlow()) { expenses, categories ->
                         val categoryMap = categories.associateBy { it.id }
-                        val breakdown = CategoryUtils.getCategoryBreakdown(expenses, categoryMap)
+
                         val totalSpent = expenses.sumOf { it.amount }
+
+                        // breakdown đã có amount + percentage theo category
+                        val breakdown = CategoryUtils.getCategoryBreakdown(expenses, categoryMap)
+
+                        // top 5 category theo amount
+                        val topSpending = breakdown
+                            .sortedByDescending { it.amount }
+                            .take(5)
+
                         val dailySpending = calculateDailySpending(expenses)
                         val highestDay = dailySpending.maxByOrNull { it.amount }
+
+                        val weekAmounts = calculateWeekAmountsMonToSun(expenses)
 
                         SummaryUiState(
                             expenses = expenses,
@@ -74,6 +92,8 @@ class SummaryViewModel(
                             totalSpent = totalSpent,
                             dailySpending = dailySpending,
                             highestSpendingDay = highestDay,
+                            weekAmountsMonToSun = weekAmounts,
+                            topSpending = topSpending,
                             isLoading = false
                         )
                     }
@@ -92,54 +112,30 @@ class SummaryViewModel(
         return expenses
             .groupBy { Expense.parseLocalDateTime(it.date).toLocalDate() }
             .map { (date, dayExpenses) ->
-                DailySpending(
-                    date = date,
-                    amount = dayExpenses.sumOf { it.amount }
-                )
+                DailySpending(date = date, amount = dayExpenses.sumOf { it.amount })
             }
             .sortedByDescending { it.date }
+    }
+
+    private fun calculateWeekAmountsMonToSun(expenses: List<Expense>): List<Double> {
+        val today = LocalDate.now()
+        val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        val sunday = monday.plusDays(6)
+
+        val totalsByDate: Map<LocalDate, Double> = expenses
+            .map { e -> Expense.parseLocalDateTime(e.date).toLocalDate() to e.amount }
+            .filter { (d, _) -> !d.isBefore(monday) && !d.isAfter(sunday) }
+            .groupBy({ it.first }, { it.second })
+            .mapValues { (_, amounts) -> amounts.sum() }
+
+        return (0..6).map { i ->
+            totalsByDate[monday.plusDays(i.toLong())] ?: 0.0
+        }
     }
 
     fun setPeriod(period: SummaryPeriod) {
         val state = _uiState.value ?: return
         _uiState.value = state.copy(selectedPeriod = period)
-    }
-
-    fun getFilteredExpenses(): List<Expense> {
-        val now = LocalDateTime.now()
-        val expenses = _uiState.value?.expenses ?: return emptyList()
-
-        return when (_uiState.value?.selectedPeriod) {
-            SummaryPeriod.DAILY -> {
-                val today = now.toLocalDate()
-                expenses.filter {
-                    Expense.parseLocalDateTime(it.date).toLocalDate() == today
-                }
-            }
-            SummaryPeriod.WEEKLY -> {
-                val weekAgo = now.minusDays(7)
-                expenses.filter {
-                    val expenseDate = Expense.parseLocalDateTime(it.date)
-                    expenseDate.isAfter(weekAgo) && expenseDate.isBefore(now)
-                }
-            }
-            SummaryPeriod.MONTHLY -> {
-                val monthAgo = now.minusMonths(1)
-                expenses.filter {
-                    val expenseDate = Expense.parseLocalDateTime(it.date)
-                    expenseDate.isAfter(monthAgo) && expenseDate.isBefore(now)
-                }
-            }
-            SummaryPeriod.YEARLY -> {
-                val yearAgo = now.minusYears(1)
-                expenses.filter {
-                    val expenseDate = Expense.parseLocalDateTime(it.date)
-                    expenseDate.isAfter(yearAgo) && expenseDate.isBefore(now)
-                }
-            }
-            SummaryPeriod.ALL -> expenses
-            null -> expenses
-        }
     }
 
     fun clearError() {

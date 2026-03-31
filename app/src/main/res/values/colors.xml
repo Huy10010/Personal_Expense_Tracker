@@ -1,69 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Primary Colors - Botanical Teal -->
-    <color name="primary">#036b61</color>
+
+    <!-- ===== Brand / Purple Indigo (theo image3) ===== -->
+    <color name="primary">#4E61B6</color>          <!-- giữ brand bạn chọn -->
+    <color name="primary_dark">#2D2A6E</color>     <!-- tím navy đậm cho card hero -->
+    <color name="primary_light">#AEB9FF</color>    <!-- tím pastel (accent nhẹ) -->
     <color name="on_primary">#FFFFFF</color>
-    <color name="primary_dark">#024d46</color>
-    <color name="primary_light">#05a89d</color>
-    
-    <!-- Secondary Colors -->
-    <color name="secondary">#FF6B35</color>
-    <color name="secondary_dark">#E55100</color>
-    <color name="secondary_light">#FFB26A</color>
-    
-    <!-- Surface & Background -->
-    <color name="surface">#FFFBF8</color>
-    <color name="surface_variant">#F5EEE9</color>
-    <color name="background">#FFFFFF</color>
-    
+
+    <!-- Hero summary (đổi từ teal -> tím navy như image3) -->
+    <color name="summary_hero_bg">#2D2A6E</color>
+
+    <!-- Insight card background (xanh rất nhạt/lạnh) -->
+    <color name="insight_bg">#EAF2FF</color>
+
+    <!-- ===== Secondary (đổi cam -> tím nhạt/xanh tím để hợp tone) ===== -->
+    <color name="secondary">#6B7CFF</color>
+    <color name="secondary_dark">#4456E6</color>
+    <color name="secondary_light">#D9DFFF</color>
+
+    <!-- ===== Surface & Background (lạnh, giống image3) ===== -->
+    <color name="background">#F6F7FB</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#F1F3FA</color>
+
     <!-- Alias names for consistency -->
-    <color name="color_background">#FFFFFF</color>
-    <color name="color_surface">#FFFBF8</color>
-    
-    <!-- Text Colors -->
-    <color name="text_primary">#1C1B1F</color>
-    <color name="text_secondary">#49454E</color>
-    <color name="text_tertiary">#79747E</color>
-    <color name="text_light">#F5EEE9</color>
-    
+    <color name="color_background">#F6F7FB</color>
+    <color name="color_surface">#FFFFFF</color>
+
+    <!-- Material Design 3 - Surface & Container Colors -->
+    <color name="surface_container">#F1F3FA</color>
+    <color name="surface_container_low">#F3F5FC</color>
+    <color name="surface_container_high">#E9ECF7</color>
+    <color name="secondary_container">#E6EAFF</color>
+
+    <!-- ===== Text Colors ===== -->
+    <color name="text_primary">#12131A</color>
+    <color name="text_secondary">#50556A</color>
+    <color name="text_tertiary">#7B8096</color>
+    <color name="text_light">#FFFFFF</color>
+
     <!-- Alias names for consistency -->
-    <color name="color_text_primary">#1C1B1F</color>
-    <color name="color_text_secondary">#49454E</color>
-    
-    <!-- Category Colors -->
-    <color name="category_food">#FF6B6B</color>
-    <color name="category_transport">#4ECDC4</color>
-    <color name="category_entertainment">#FFE66D</color>
-    <color name="category_utilities">#95E1D3</color>
-    <color name="category_healthcare">#F38181</color>
-    <color name="category_shopping">#AA96DA</color>
-    <color name="category_other">#CCCCCC</color>
-    
-    <!-- Semantic Colors -->
+    <color name="color_text_primary">#12131A</color>
+    <color name="color_text_secondary">#50556A</color>
+
+    <!-- Material Design 3 - On Surface Colors -->
+    <color name="on_surface">#12131A</color>
+    <color name="on_surface_variant">#50556A</color>
+
+    <!-- ===== Outline / Divider (nhạt hơn để đúng UI) ===== -->
+    <color name="divider">#E6E8F2</color>
+    <color name="border">#D6DAEA</color>
+    <color name="outline_variant">#D6DAEA</color>
+    <color name="outline">#A9AFC4</color>
+
+    <!-- ===== Category Colors (đổi về pastel hợp tone tím) ===== -->
+    <color name="category_food">#6B7CFF</color>
+    <color name="category_transport">#62C7FF</color>
+    <color name="category_entertainment">#FFCF5A</color>
+    <color name="category_utilities">#7BE3C8</color>
+    <color name="category_healthcare">#FF7AA2</color>
+    <color name="category_shopping">#B08BFF</color>
+    <color name="category_other">#C7CCDD</color>
+    <color name="category_tile_selected_bg">#9BA8FD</color>
+    <color name="category_tile_selected_text">#ffffff</color>
+
+    <!-- ===== Semantic Colors ===== -->
     <color name="success">#2ECC71</color>
     <color name="warning">#F39C12</color>
     <color name="error">#E74C3C</color>
-    <color name="info">#3498DB</color>
-    
-    <!-- Divider & Borders -->
-    <color name="divider">#E0E0E0</color>
-    <color name="border">#D0D0D0</color>
-    
-    <!-- Material Design 3 - Surface & Container Colors -->
-    <color name="surface_container">#F5EEE9</color>
-    <color name="surface_container_low">#F9F5F0</color>
-    <color name="surface_container_high">#EFE8E0</color>
-    <color name="secondary_container">#FFE8D6</color>
-    
-    <!-- Material Design 3 - Outline Colors -->
-    <color name="outline_variant">#D4C7BE</color>
-    <color name="outline">#79747E</color>
-    
-     <!-- Material Design 3 - On Surface Colors -->
-    <color name="on_surface">#1C1B1F</color>
-    <color name="on_surface_variant">#49454E</color>
-    <color name="primary_fixed">#FFB26A</color>
-    
+    <color name="info">#4E7BFF</color>
+
+    <!-- "primary_fixed" đang sai nghĩa (bạn để màu cam trước đó). Đổi về pastel tím -->
+    <color name="primary_fixed">#D9DFFF</color>
+
     <!-- Legacy colors (kept for compatibility) -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
@@ -72,4 +81,11 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="bottom_nav_selected_bg">#E6ECFF</color>
+
+    <color name="profile_hero_bg">#0B6B5C</color>
+    <color name="profile_verified_btn_bg">#00000000</color>
+    <color name="profile_verified_btn_stroke">#66FFFFFF</color>
+
 </resources>

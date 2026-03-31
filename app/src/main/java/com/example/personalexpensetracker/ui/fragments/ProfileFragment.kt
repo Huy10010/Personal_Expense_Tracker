@@ -94,6 +94,7 @@ class ProfileFragment : Fragment() {
         val app = PersonalExpenseTrackerApplication.getInstance()
         TestDataGenerationHelper.generateAndInsertTestData(
             expenseRepository = app.expenseRepository,
+            categoryRepository = app.categoryRepository,
             context = requireContext(),
             scope = lifecycleScope
         )

@@ -10,7 +10,7 @@
         android:title="@string/nav_add" />
     <item
         android:id="@+id/summaryFragment"
-        android:icon="@drawable/ic_summary"
+        android:icon="@drawable/ic_trending_up"
         android:title="@string/nav_summary" />
     <item
         android:id="@+id/profileFragment"

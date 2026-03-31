@@ -7,72 +7,103 @@
     android:background="@color/background">
 
     <!-- Top App Bar -->
-    <androidx.appcompat.widget.Toolbar
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/app_bar_height"
-        android:background="@color/surface"
+        android:background="@color/background"
         app:title="@string/profile_title"
-        app:titleTextColor="@color/primary"
-        app:navigationIcon="@drawable/ic_back" />
+        app:titleTextColor="@color/primary" />
 
-    <!-- Scrollable Content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/spacing_lg">
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingEnd="@dimen/spacing_lg"
+            android:paddingTop="@dimen/spacing_lg"
+            android:paddingBottom="@dimen/spacing_lg">
 
-            <!-- Profile Hero Section -->
+            <!-- Hero Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="160dp"
+                android:layout_height="180dp"
                 android:layout_marginBottom="@dimen/spacing_lg"
-                app:cardBackgroundColor="@color/primary"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="@dimen/elevation_level_3">
+                app:cardCornerRadius="26dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/primary">
 
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/spacing_lg">
 
+                    <!-- Decorative block on right -->
+                    <ImageView
+                        android:id="@+id/ivAvatar"
+                        android:layout_width="64dp"
+                        android:layout_height="64dp"
+                        android:src="@drawable/ic_avatar"
+                        android:layout_gravity="end|center"
+                        android:contentDescription="Avatar"
+                        android:background="@drawable/bg_avatar_circle"
+                        android:padding="10dp" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:orientation="vertical"
-                        android:gravity="center">
+                        android:gravity="center_vertical">
 
                         <TextView
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_account_holder"
+                            android:textSize="14sp"
                             android:textColor="@color/on_primary"
-                            android:alpha="0.8"
-                            android:textSize="13sp" />
+                            android:alpha="0.85" />
 
                         <TextView
                             android:id="@+id/tvUserName"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Alex Sterling"
-                            android:textColor="@color/white"
-                            android:textSize="24sp"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:text="Nhat Huy"
+                            android:textSize="28sp"
                             android:textStyle="bold"
-                            android:layout_marginTop="@dimen/spacing_sm" />
+                            android:textColor="@color/on_primary" />
 
                         <TextView
-                            android:layout_width="match_parent"
+                            android:id="@+id/tvMemberSince"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/profile_member_since"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:text="Premium Member • Since 2026"
+                            android:textSize="14sp"
                             android:textColor="@color/on_primary"
-                            android:alpha="0.9"
-                            android:textSize="13sp"
-                            android:layout_marginTop="@dimen/spacing_sm" />
+                            android:alpha="0.9" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVerified"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginTop="@dimen/spacing_lg"
+                            android:text="Verified Identity"
+                            android:textAllCaps="false"
+                            android:textColor="@color/on_primary"
+                            app:icon="@drawable/ic_verified"
+                            app:iconTint="@color/on_primary"
+                            app:iconPadding="10dp"
+                            app:cornerRadius="20dp"
+                            app:backgroundTint="@color/profile_verified_btn_bg"
+                            app:strokeColor="@color/profile_verified_btn_stroke"
+                            app:strokeWidth="1dp" />
 
                     </LinearLayout>
 
@@ -80,63 +111,46 @@
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Settings List -->
+
+            <!-- Settings Section -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/surface_container_low"
-                app:cardCornerRadius="12dp">
+                app:cardCornerRadius="26dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/surface_container_low">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Settings Header -->
-                    <LinearLayout
+                    <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:padding="@dimen/spacing_lg"
+                        android:text="APPLICATION SETTINGS"
+                        android:textStyle="bold"
+                        android:textSize="12sp"
+                        android:letterSpacing="0.08"
+                        android:textColor="@color/on_surface_variant" />
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:padding="@dimen/spacing_lg"
-                            android:gravity="center_vertical">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/outline_variant" />
 
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:text="@string/profile_settings"
-                                android:textSize="12sp"
-                                android:textStyle="bold"
-                                android:textColor="@color/secondary"
-                                android:letterSpacing="0.05" />
-
-                        </LinearLayout>
-
-                        <!-- Divider -->
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:background="@color/outline_variant" />
-
-                    </LinearLayout>
-
-                    <!-- Settings Items RecyclerView -->
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rvSettings"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
                         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
-
     </ScrollView>
 
 </LinearLayout>

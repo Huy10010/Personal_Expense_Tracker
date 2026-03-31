@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-  
-</selector>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- outer badge -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2l2.2,2.1l3,-0.2l0.8,2.9l2.7,1.4l-1.3,2.7l1.3,2.7l-2.7,1.4l-0.8,2.9l-3,-0.2L12,22l-2.2,-2.1l-3,0.2l-0.8,-2.9l-2.7,-1.4l1.3,-2.7L3.3,10.4l2.7,-1.4l0.8,-2.9l3,0.2L12,2z" />
+
+    <!-- check -->
+    <path
+        android:fillColor="#FF0B6B5C"
+        android:pathData="M10.2,13.9l-1.9,-1.9l-1.1,1.1l3,3l6.5,-6.5l-1.1,-1.1z" />
+</vector>

@@ -13,24 +13,10 @@ object ExpenseTestDataGenerator {
     private val random = Random(System.currentTimeMillis())
     
     /**
-     * Default categories with their IDs (assumes these are created first)
+     * Mapping of category names to sample descriptions
      */
-    enum class ExpenseCategory(val categoryId: Long, val displayName: String) {
-        FOOD(1, "Food & Dining"),
-        TRANSPORT(2, "Transport"),
-        ENTERTAINMENT(3, "Entertainment"),
-        UTILITIES(4, "Utilities"),
-        SHOPPING(5, "Shopping"),
-        HEALTH(6, "Health & Medical"),
-        EDUCATION(7, "Education"),
-        OTHER(8, "Other")
-    }
-    
-    /**
-     * Sample descriptions for different categories
-     */
-    private val sampleDescriptions = mapOf(
-        ExpenseCategory.FOOD to listOf(
+    private val categoryDescriptions = mapOf(
+        "Food" to listOf(
             "Lunch at restaurant",
             "Grocery shopping",
             "Coffee with friend",
@@ -39,7 +25,7 @@ object ExpenseTestDataGenerator {
             "Food court",
             "Restaurant meal"
         ),
-        ExpenseCategory.TRANSPORT to listOf(
+        "Transport" to listOf(
             "Taxi ride",
             "Gas/Petrol",
             "Bus fare",
@@ -48,7 +34,7 @@ object ExpenseTestDataGenerator {
             "Train ticket",
             "Car maintenance"
         ),
-        ExpenseCategory.ENTERTAINMENT to listOf(
+        "Entertainment" to listOf(
             "Movie ticket",
             "Concert ticket",
             "Streaming subscription",
@@ -57,7 +43,7 @@ object ExpenseTestDataGenerator {
             "Amusement park",
             "Sports event"
         ),
-        ExpenseCategory.UTILITIES to listOf(
+        "Utilities" to listOf(
             "Electricity bill",
             "Water bill",
             "Internet bill",
@@ -66,7 +52,7 @@ object ExpenseTestDataGenerator {
             "Electricity payment",
             "Utility payment"
         ),
-        ExpenseCategory.SHOPPING to listOf(
+        "Shopping" to listOf(
             "Clothing purchase",
             "Online shopping",
             "Electronics",
@@ -75,7 +61,7 @@ object ExpenseTestDataGenerator {
             "Book purchase",
             "Accessories"
         ),
-        ExpenseCategory.HEALTH to listOf(
+        "Health" to listOf(
             "Doctor visit",
             "Pharmacy",
             "Gym membership",
@@ -84,16 +70,7 @@ object ExpenseTestDataGenerator {
             "Dental appointment",
             "Health supplement"
         ),
-        ExpenseCategory.EDUCATION to listOf(
-            "Course fee",
-            "Textbook",
-            "Online course",
-            "Tuition fee",
-            "School supplies",
-            "Workshop",
-            "Training class"
-        ),
-        ExpenseCategory.OTHER to listOf(
+        "Other" to listOf(
             "Miscellaneous",
             "Gift",
             "Donation",
@@ -105,15 +82,22 @@ object ExpenseTestDataGenerator {
     
     /**
      * Generate random expenses for the past N days (default 40 days)
+     * Uses actual categories from the database
      * 
+     * @param categories List of actual Category objects from database
      * @param days Number of days to generate expenses for (default 40)
      * @param expensesPerDay Average number of expenses per day (default 2)
      * @return List of generated expenses
      */
     fun generateExpensesForPastDays(
+        categories: List<Category>,
         days: Int = 40,
         expensesPerDay: Int = 2
     ): List<Expense> {
+        if (categories.isEmpty()) {
+            throw IllegalArgumentException("Categories list cannot be empty")
+        }
+        
         val expenses = mutableListOf<Expense>()
         val now = LocalDateTime.now()
         
@@ -134,13 +118,13 @@ object ExpenseTestDataGenerator {
                     .withMinute(minute)
                     .withSecond(second)
                 
-                val category = ExpenseCategory.values().random()
+                val category = categories.random()
                 val amount = generateRandomAmount()
-                val description = sampleDescriptions[category]?.random() ?: "Expense"
+                val description = getDescriptionForCategory(category.name)
                 
                 expenses.add(
                     Expense(
-                        categoryId = category.categoryId,
+                        categoryId = category.id,
                         amount = amount,
                         description = description,
                         date = expenseDateTime.format(DateTimeFormatter.ISO_DATE_TIME),
@@ -157,16 +141,22 @@ object ExpenseTestDataGenerator {
     /**
      * Generate expenses for a specific date range
      * 
+     * @param categories List of actual Category objects from database
      * @param startDate Start date (LocalDateTime)
      * @param endDate End date (LocalDateTime)
      * @param expensesPerDay Average number of expenses per day
      * @return List of generated expenses
      */
     fun generateExpensesForDateRange(
+        categories: List<Category>,
         startDate: LocalDateTime,
         endDate: LocalDateTime,
         expensesPerDay: Int = 2
     ): List<Expense> {
+        if (categories.isEmpty()) {
+            throw IllegalArgumentException("Categories list cannot be empty")
+        }
+        
         val expenses = mutableListOf<Expense>()
         var currentDate = startDate
         
@@ -183,13 +173,13 @@ object ExpenseTestDataGenerator {
                     .withMinute(minute)
                     .withSecond(second)
                 
-                val category = ExpenseCategory.values().random()
+                val category = categories.random()
                 val amount = generateRandomAmount()
-                val description = sampleDescriptions[category]?.random() ?: "Expense"
+                val description = getDescriptionForCategory(category.name)
                 
                 expenses.add(
                     Expense(
-                        categoryId = category.categoryId,
+                        categoryId = category.id,
                         amount = amount,
                         description = description,
                         date = expenseDateTime.format(DateTimeFormatter.ISO_DATE_TIME),
@@ -214,7 +204,7 @@ object ExpenseTestDataGenerator {
      * @return List of generated expenses
      */
     fun generateExpensesByCategory(
-        category: ExpenseCategory,
+        category: Category,
         count: Int = 10,
         daysAgo: Int = 40
     ): List<Expense> {
@@ -232,11 +222,11 @@ object ExpenseTestDataGenerator {
                 .minusMinutes(minutesOffset.toLong())
             
             val amount = generateRandomAmount()
-            val description = sampleDescriptions[category]?.random() ?: "Expense"
+            val description = getDescriptionForCategory(category.name)
             
             expenses.add(
                 Expense(
-                    categoryId = category.categoryId,
+                    categoryId = category.id,
                     amount = amount,
                     description = description,
                     date = expenseDateTime.format(DateTimeFormatter.ISO_DATE_TIME),
@@ -252,15 +242,19 @@ object ExpenseTestDataGenerator {
     /**
      * Generate a single random expense
      * 
-     * @param category Specific category (if null, random category is chosen)
+     * @param categories List of actual Category objects from database
      * @param daysAgo Maximum days ago (default 40)
      * @return Generated expense
      */
     fun generateSingleExpense(
-        category: ExpenseCategory? = null,
+        categories: List<Category>,
         daysAgo: Int = 40
     ): Expense {
-        val selectedCategory = category ?: ExpenseCategory.values().random()
+        if (categories.isEmpty()) {
+            throw IllegalArgumentException("Categories list cannot be empty")
+        }
+        
+        val selectedCategory = categories.random()
         val dayOffset = random.nextInt(0, daysAgo)
         val hour = random.nextInt(6, 24)
         val minute = random.nextInt(0, 60)
@@ -271,16 +265,23 @@ object ExpenseTestDataGenerator {
             .withMinute(minute)
         
         val amount = generateRandomAmount()
-        val description = sampleDescriptions[selectedCategory]?.random() ?: "Expense"
+        val description = getDescriptionForCategory(selectedCategory.name)
         
         return Expense(
-            categoryId = selectedCategory.categoryId,
+            categoryId = selectedCategory.id,
             amount = amount,
             description = description,
             date = expenseDateTime.format(DateTimeFormatter.ISO_DATE_TIME),
             createdAt = expenseDateTime.format(DateTimeFormatter.ISO_DATE_TIME),
             updatedAt = expenseDateTime.format(DateTimeFormatter.ISO_DATE_TIME)
         )
+    }
+    
+    /**
+     * Get description for a category
+     */
+    private fun getDescriptionForCategory(categoryName: String): String {
+        return categoryDescriptions[categoryName]?.random() ?: "Expense"
     }
     
     /**

@@ -130,6 +130,28 @@ class ProfileViewModel(
         }
     }
 
+    fun clearAllData() {
+        viewModelScope.launch {
+            _isLoading.value = true
+            try {
+                // 1) xóa expenses trước
+                expenseRepository.deleteAllExpenses()
+
+                // 2) xóa categories
+                categoryRepository.deleteAllCategories()
+
+                // 3) tạo lại predefined categories để app không bị rỗng category
+                categoryRepository.initializePredefinedCategories()
+
+                _successMessage.value = "Cleared all data"
+                _isLoading.value = false
+            } catch (e: Exception) {
+                _error.value = "Failed to clear data: ${e.message}"
+                _isLoading.value = false
+            }
+        }
+    }
+
     fun deleteCategory(category: Category) {
         if (category.isDefault) {
             _error.value = "Cannot delete predefined categories"

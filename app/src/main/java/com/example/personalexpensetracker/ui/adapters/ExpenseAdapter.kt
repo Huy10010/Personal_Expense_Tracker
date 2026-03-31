@@ -1,7 +1,9 @@
 package com.example.personalexpensetracker.ui.adapters
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -14,13 +16,24 @@ import java.util.Date
 import java.util.Locale
 
 class ExpenseAdapter(
-    private val categories: Map<Long, Category>,
+    categories: Map<Long, Category>,
     private val onDeleteClick: (Expense) -> Unit
 ) : ListAdapter<Expense, ExpenseAdapter.ExpenseViewHolder>(DiffCallback()) {
 
+    // categories load sau => phải update được
+    private var categories: Map<Long, Category> = categories
+
+    fun updateCategories(newCategories: Map<Long, Category>) {
+        categories = newCategories
+        // rebind UI để từ Unknown -> đúng category/icon
+        notifyDataSetChanged()
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExpenseViewHolder {
         val binding = ItemExpenseBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return ExpenseViewHolder(binding, categories, onDeleteClick)
+        return ExpenseViewHolder(binding, onDeleteClick) { categoryId ->
+            categories[categoryId]
+        }
     }
 
     override fun onBindViewHolder(holder: ExpenseViewHolder, position: Int) {
@@ -29,34 +42,38 @@ class ExpenseAdapter(
 
     class ExpenseViewHolder(
         private val binding: ItemExpenseBinding,
-        private val categories: Map<Long, Category>,
-        private val onDeleteClick: (Expense) -> Unit
+        private val onDeleteClick: (Expense) -> Unit,
+        private val categoryResolver: (Long) -> Category?
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(expense: Expense) {
-            val category = categories[expense.categoryId]
-            
+            val category = categoryResolver(expense.categoryId)
+
             binding.apply {
-                // Set amount
-                tvAmount.text = String.format("₫ %.0f", expense.amount)
-                
-                // Set description
-                tvDescription.text = expense.description
-                
-                // Set category
-                tvCategory.text = category?.name ?: "Unknown"
-                
-                // Set date
+                // Amount
+                tvAmount.text = String.format(Locale.getDefault(), "₫ %,.0f", expense.amount)
+
+                // Description
+                val desc = expense.description.trim()
+                tvDescription.isVisible = desc.isNotEmpty()
+                tvDescription.text = desc
+
+                // Category name
+                tvCategory.text = category?.name ?: itemView.context.getString(R.string.unknown_category)
+
+                // Date
                 tvDate.text = formatDate(expense.date)
-                
-                // Set category icon color
-                val categoryColor = getCategoryColor(expense.categoryId)
-                ivCategoryIcon.setBackgroundColor(categoryColor)
-                
-                // Delete button
-                btnDelete.setOnClickListener {
-                    onDeleteClick(expense)
-                }
+
+                // Icon emoji theo DB
+                tvCategoryIcon.text = category?.icon?.takeIf { it.isNotBlank() } ?: "📁"
+
+                // Background tint theo colorHex
+                val bgColor = category?.getColorInt()
+                    ?: itemView.context.getColor(R.color.category_other)
+                ivCategoryIcon.backgroundTintList = ColorStateList.valueOf(bgColor)
+
+                // Delete
+                btnDelete.setOnClickListener { onDeleteClick(expense) }
             }
         }
 
@@ -65,20 +82,8 @@ class ExpenseAdapter(
                 val date = Expense.parseLocalDateTime(dateString)
                 val sdf = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
                 sdf.format(Date.from(date.atZone(java.time.ZoneId.systemDefault()).toInstant()))
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 dateString
-            }
-        }
-
-        private fun getCategoryColor(categoryId: Long): Int {
-            return when (categoryId) {
-                1L -> itemView.context.getColor(R.color.category_food)
-                2L -> itemView.context.getColor(R.color.category_transport)
-                3L -> itemView.context.getColor(R.color.category_entertainment)
-                4L -> itemView.context.getColor(R.color.category_utilities)
-                5L -> itemView.context.getColor(R.color.category_healthcare)
-                6L -> itemView.context.getColor(R.color.category_shopping)
-                else -> itemView.context.getColor(R.color.category_other)
             }
         }
     }

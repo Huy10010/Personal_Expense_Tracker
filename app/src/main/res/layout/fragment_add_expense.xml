@@ -11,245 +11,228 @@
         android:id="@+id/topAppBar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/app_bar_height"
-        android:background="@color/surface"
+        android:background="@color/background"
         app:title="@string/add_title"
-        app:titleTextColor="@color/primary"
-        app:navigationIcon="@drawable/ic_back" />
+        app:titleCentered="false"
+        app:titleTextColor="@color/primary" />
 
     <!-- Scrollable Form Content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/spacing_lg">
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingEnd="@dimen/spacing_lg"
+            android:paddingTop="@dimen/spacing_lg"
+            android:paddingBottom="@dimen/spacing_lg">
 
-            <!-- Context Card -->
+            <!-- Context Card (left accent) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_lg"
+                android:layout_marginBottom="@dimen/spacing_2xl"
                 app:cardBackgroundColor="@color/surface_container_low"
-                app:cardCornerRadius="12dp"
-                app:strokeColor="@color/primary"
-                app:strokeWidth="2dp">
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/spacing_lg">
+                    android:orientation="horizontal">
 
-                    <TextView
+                    <!-- Left accent bar -->
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/primary" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/add_transaction_context"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/secondary"
-                        android:letterSpacing="0.05" />
+                        android:background="#e8e8e8"
+                        android:orientation="vertical"
+                        android:padding="@dimen/spacing_lg">
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Recording new outgoing flow for balance stability."
-                        android:textSize="13sp"
-                        android:textColor="@color/on_surface_variant"
-                        android:layout_marginTop="@dimen/spacing_sm" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/add_transaction_context"
+                            android:textAllCaps="true"
+                            android:letterSpacing="0.18"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/secondary" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:text="Recording new outgoing flow for balance stability."
+                            android:textSize="15sp"
+                            android:lineSpacingExtra="2dp"
+                            android:textColor="@color/on_surface_variant" />
+
+                    </LinearLayout>
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Amount Input Section -->
-            <LinearLayout
+            <!-- Amount -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginBottom="@dimen/spacing_lg">
+                android:text="@string/add_amount"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/secondary"
+                android:layout_marginBottom="@dimen/spacing_sm" />
 
-                <TextView
+            <!-- Underline style (no box) -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_2xl"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                app:boxBackgroundMode="none"
+                app:hintEnabled="false">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etAmount"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/add_amount"
-                    android:textSize="12sp"
+                    android:inputType="numberDecimal"
+                    android:text=""
+                    android:hint="₫ 0"
+                    android:textSize="48sp"
                     android:textStyle="bold"
-                    android:textColor="@color/secondary"
-                    android:layout_marginBottom="@dimen/spacing_sm" />
+                    android:textColor="@color/on_surface"
+                    android:background="@color/white"
+                    android:paddingTop="@dimen/spacing_sm"
+                    android:paddingBottom="@dimen/spacing_sm"
+ />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/add_amount_hint"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+            </com.google.android.material.textfield.TextInputLayout>
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etAmount"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/input_height"
-                        android:inputType="numberDecimal"
-                        android:textSize="24sp"
-                        android:textStyle="bold"
-                        android:text="₫" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-            </LinearLayout>
-
-            <!-- Category Grid -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginBottom="@dimen/spacing_lg">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="@dimen/spacing_md">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/add_category"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/secondary"
-                        android:letterSpacing="0.05" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="SELECT ONE"
-                        android:textSize="10sp"
-                        android:textColor="@color/outline" />
-
-                </LinearLayout>
-
-                <!-- Category Buttons Grid -->
-                <GridLayout
-                    android:id="@+id/categoryGrid"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:columnCount="3"
-                    android:rowCount="3"
-                    android:spacing="@dimen/spacing_sm">
-
-                    <!-- Categories will be added programmatically -->
-
-                </GridLayout>
-
-            </LinearLayout>
-
-            <!-- Description Input -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginBottom="@dimen/spacing_lg">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/add_description"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/secondary"
-                    android:layout_marginBottom="@dimen/spacing_sm" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/add_description_hint"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etDescription"
-                        android:layout_width="match_parent"
-                        android:layout_height="80dp"
-                        android:inputType="text|textMultiLine"
-                        android:gravity="top|start" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-            </LinearLayout>
-
-            <!-- Date & Time Section -->
+            <!-- CATEGORY header row -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:spacing="@dimen/spacing_md"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="@dimen/spacing_md">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/add_category"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.18"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/secondary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SELECT ONE"
+                    android:textSize="12sp"
+                    android:textColor="@color/outline" />
+            </LinearLayout>
+
+            <!-- Category grid (chips will be added programmatically) -->
+            <GridLayout
+                android:id="@+id/categoryGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="3"
+                android:useDefaultMargins="false"
+                android:layout_marginBottom="@dimen/spacing_2xl" />
+
+            <!-- Description -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/add_description"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/secondary"
+                android:layout_marginBottom="@dimen/spacing_sm" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_2xl"
+                style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox"
+                app:boxBackgroundMode="none">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minLines="2"
+                    android:inputType="text|textMultiLine"
+                    android:gravity="top|start"
+                    android:hint="@string/add_description_hint"
+                    android:textColor="@color/on_surface"
+                    android:textColorHint="@color/outline"
+                    android:backgroundTint="@color/outline" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Date & Time -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
                 android:layout_marginBottom="@dimen/spacing_2xl">
 
-                <!-- Date -->
-                <LinearLayout
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDate"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="56dp"
                     android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:layout_marginEnd="@dimen/spacing_md"
+                    android:text="Dec 15, 2024"
+                    android:textAllCaps="false"
+                    android:textColor="@color/on_surface"
+                    app:icon="@drawable/ic_calendar"
+                    app:iconTint="@color/primary"
+                    app:iconPadding="@dimen/spacing_md"
+                    app:cornerRadius="18dp"
+                    app:strokeWidth="0dp"
+                    app:backgroundTint="@color/surface" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/add_date"
-                        android:textSize="10sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/outline"
-                        android:layout_marginBottom="@dimen/spacing_sm" />
-
-                    <Button
-                        android:id="@+id/btnDate"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/input_height"
-                        android:text="Dec 15, 2024"
-                        android:textColor="@color/on_surface"
-                        android:background="@drawable/shape_chip"
-                        android:drawableStart="@drawable/ic_calendar" />
-
-                </LinearLayout>
-
-                <!-- Time -->
-                <LinearLayout
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTime"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="56dp"
                     android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/add_time"
-                        android:textSize="10sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/outline"
-                        android:layout_marginBottom="@dimen/spacing_sm" />
-
-                    <Button
-                        android:id="@+id/btnTime"
-                        android:layout_width="match_parent"
-                        android:layout_height="@dimen/input_height"
-                        android:text="14:30"
-                        android:textColor="@color/on_surface"
-                        android:background="@drawable/shape_chip"
-                        android:drawableStart="@drawable/ic_time" />
-
-                </LinearLayout>
+                    android:text="14:30"
+                    android:textAllCaps="false"
+                    android:textColor="@color/on_surface"
+                    app:icon="@drawable/ic_time"
+                    app:iconTint="@color/primary"
+                    app:iconPadding="@dimen/spacing_md"
+                    app:cornerRadius="18dp"
+                    app:strokeWidth="0dp"
+                    app:backgroundTint="@color/surface" />
 
             </LinearLayout>
 
         </LinearLayout>
-
     </ScrollView>
 
-    <!-- Bottom Action Buttons -->
+    <!-- Bottom area (nếu màn bạn đã có BottomNavigationView thì nên bỏ khối này) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

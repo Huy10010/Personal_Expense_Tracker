@@ -6,207 +6,495 @@
     android:orientation="vertical"
     android:background="@color/background">
 
-    <!-- Top App Bar -->
-    <androidx.appcompat.widget.Toolbar
+    <!-- Top App Bar (menu + title + profile) -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/topAppBar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/app_bar_height"
-        android:background="@color/surface"
-        app:title="@string/summary_title"
-        app:titleTextColor="@color/primary"
-        app:navigationIcon="@drawable/ic_menu" />
+        android:background="@color/background"
+        android:gravity="center"
+        app:title="Analytics"
+        app:titleCentered="false"
+        app:titleTextColor="@color/primary" />
 
-    <!-- Scrollable Content -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/spacing_lg">
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingEnd="@dimen/spacing_lg"
+            android:paddingTop="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_lg">
 
-            <!-- Period Selector Chips -->
-            <LinearLayout
+            <!-- Segmented control -->
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/tgPeriod"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center"
-                android:spacing="@dimen/spacing_sm"
-                android:layout_marginBottom="@dimen/spacing_lg">
+                android:layout_height="44dp"
+                android:layout_marginBottom="@dimen/spacing_lg"
+                app:singleSelection="true"
+                app:selectionRequired="true">
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn7Days"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:text="7 Days"
-                    android:textColor="@color/on_primary"
-                    android:background="@drawable/shape_button_primary" />
+                    android:textAllCaps="false"
+                    android:textColor="@color/period_segment_text"
+                    app:backgroundTint="@color/period_segment_bg"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="@color/outline"
+                    app:strokeWidth="1dp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn30Days"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:text="30 Days"
-                    android:textColor="@color/on_surface_variant"
-                    android:background="@drawable/shape_chip" />
+                    android:textAllCaps="false"
+                    android:textColor="@color/period_segment_text"
+                    app:backgroundTint="@color/period_segment_bg"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="@color/outline"
+                    app:strokeWidth="1dp" />
 
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAllTime"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                     android:layout_width="0dp"
-                    android:layout_height="40dp"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:text="All Time"
-                    android:textColor="@color/on_surface_variant"
-                    android:background="@drawable/shape_chip" />
+                    android:textAllCaps="false"
+                    android:textColor="@color/period_segment_text"
+                    app:backgroundTint="@color/period_segment_bg"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="@color/outline"
+                    app:strokeWidth="1dp" />
 
-            </LinearLayout>
+            </com.google.android.material.button.MaterialButtonToggleGroup>
 
-            <!-- Total Spending Hero Card -->
+            <!-- Hero card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="140dp"
+                android:layout_height="150dp"
                 android:layout_marginBottom="@dimen/spacing_lg"
-                app:cardBackgroundColor="@color/primary"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="@dimen/elevation_level_3">
+                app:cardBackgroundColor="@color/summary_hero_bg"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp">
 
                 <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="@dimen/spacing_lg">
 
+                    <!-- optional decorative circle -->
+                    <View
+                        android:layout_width="160dp"
+                        android:layout_height="160dp"
+                        android:layout_gravity="top|end"
+                        android:translationX="50dp"
+                        android:translationY="-50dp"
+                        android:background="@drawable/bg_hero_circle" />
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:orientation="vertical"
-                        android:gravity="center">
+                        android:gravity="center_vertical">
 
                         <TextView
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/summary_total_spent"
+                            android:text="Total Spending"
                             android:textColor="@color/on_primary"
-                            android:alpha="0.8"
-                            android:textSize="13sp" />
+                            android:alpha="0.9"
+                            android:textSize="14sp" />
 
                         <TextView
                             android:id="@+id/tvTotalSpent"
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_sm"
                             android:text="₫4,520,000"
-                            android:textColor="@color/white"
-                            android:textSize="36sp"
-                            android:textStyle="bold"
-                            android:layout_marginTop="@dimen/spacing_sm" />
+                            android:textColor="@color/on_primary"
+                            android:textSize="40sp"
+                            android:textStyle="bold" />
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
+                        <TextView
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal"
-                            android:layout_marginTop="@dimen/spacing_sm">
-
-                            <ImageView
-                                android:layout_width="16dp"
-                                android:layout_height="16dp"
-                                android:src="@drawable/ic_summary"
-                                app:tint="@color/secondary"
-                                android:contentDescription="Trend icon" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/summary_trend"
-                                android:textColor="@color/secondary"
-                                android:textSize="13sp"
-                                android:layout_marginStart="@dimen/spacing_xs" />
-
-                        </LinearLayout>
-
+                            android:layout_marginTop="@dimen/spacing_sm"
+                            android:text="~ +12% vs last period"
+                            android:textColor="@color/on_primary"
+                            android:alpha="0.85"
+                            android:textSize="13sp" />
                     </LinearLayout>
 
                 </FrameLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Category Breakdown Section -->
+            <!-- Category Breakdown card -->
+<!--            <com.google.android.material.card.MaterialCardView-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginBottom="@dimen/spacing_lg"-->
+<!--                app:cardBackgroundColor="@color/surface_container_low"-->
+<!--                app:cardCornerRadius="22dp"-->
+<!--                app:cardElevation="0dp">-->
+
+<!--                <LinearLayout-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:orientation="vertical"-->
+<!--                    android:padding="@dimen/spacing_lg">-->
+
+<!--                    <TextView-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:text="Category Breakdown"-->
+<!--                        android:textSize="16sp"-->
+<!--                        android:textStyle="bold"-->
+<!--                        android:textColor="@color/on_surface"-->
+<!--                        android:layout_marginBottom="@dimen/spacing_md" />-->
+
+<!--                    &lt;!&ndash; Donut chart placeholder &ndash;&gt;-->
+<!--                    <FrameLayout-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="190dp"-->
+<!--                        android:layout_marginBottom="@dimen/spacing_md"-->
+<!--                        android:gravity="center">-->
+
+<!--                        <ImageView-->
+<!--                            android:layout_width="170dp"-->
+<!--                            android:layout_height="170dp"-->
+<!--                            android:src="@drawable/ic_summary"-->
+<!--                            android:alpha="0.35"-->
+<!--                            android:contentDescription="Donut chart placeholder" />-->
+
+<!--                        <LinearLayout-->
+<!--                            android:layout_width="wrap_content"-->
+<!--                            android:layout_height="wrap_content"-->
+<!--                            android:orientation="vertical"-->
+<!--                            android:gravity="center">-->
+
+<!--                            <TextView-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:text="Top"-->
+<!--                                android:textColor="@color/on_surface_variant"-->
+<!--                                android:textSize="12sp" />-->
+
+<!--                            <TextView-->
+<!--                                android:layout_width="wrap_content"-->
+<!--                                android:layout_height="wrap_content"-->
+<!--                                android:text="Food"-->
+<!--                                android:textColor="@color/on_surface"-->
+<!--                                android:textStyle="bold"-->
+<!--                                android:textSize="16sp" />-->
+<!--                        </LinearLayout>-->
+
+<!--                    </FrameLayout>-->
+
+<!--                    <androidx.recyclerview.widget.RecyclerView-->
+<!--                        android:id="@+id/rvCategoryBreakdown"-->
+<!--                        android:layout_width="match_parent"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />-->
+<!--                </LinearLayout>-->
+
+<!--            </com.google.android.material.card.MaterialCardView>-->
+
+            <!-- Daily Trends card -->
+            <!-- Daily Trends card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/spacing_lg"
                 app:cardBackgroundColor="@color/surface_container_low"
-                app:cardCornerRadius="12dp">
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:background="#e8e8e8"
                     android:padding="@dimen/spacing_lg">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/summary_breakdown"
+                        android:text="Daily Trends"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         android:textColor="@color/on_surface"
-                        android:layout_marginBottom="@dimen/spacing_lg" />
+                        android:layout_marginBottom="@dimen/spacing_md" />
 
-                    <!-- Donut Chart Placeholder -->
-                    <FrameLayout
+                    <!-- Bars (Mon..Sun) -->
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="200dp"
-                        android:layout_marginBottom="@dimen/spacing_lg"
-                        android:gravity="center">
+                        android:layout_height="160dp"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
 
-                        <ImageView
-                            android:layout_width="120dp"
-                            android:layout_height="120dp"
-                            android:src="@drawable/ic_summary"
-                            android:contentDescription="Chart placeholder" />
+                        <!-- MON -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="bottom|center_horizontal"
+                            android:orientation="vertical">
 
-                    </FrameLayout>
+                            <View
+                                android:id="@+id/barMon"
+                                android:layout_width="28dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_trend_bar_muted" />
 
-                    <!-- Category Legend -->
-                    <androidx.recyclerview.widget.RecyclerView
-                        android:id="@+id/rvCategoryBreakdown"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="MON"
+                                android:textSize="11sp"
+                                android:textColor="@color/on_surface_variant" />
+                        </LinearLayout>
+
+                        <!-- TUE -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="bottom|center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/barTue"
+                                android:layout_width="28dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_trend_bar_muted" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="TUE"
+                                android:textSize="11sp"
+                                android:textColor="@color/on_surface_variant" />
+                        </LinearLayout>
+
+                        <!-- WED -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="bottom|center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/barWed"
+                                android:layout_width="28dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_trend_bar_muted" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="WED"
+                                android:textSize="11sp"
+                                android:textColor="@color/on_surface_variant" />
+                        </LinearLayout>
+
+                        <!-- THU -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="bottom|center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/barThu"
+                                android:layout_width="28dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_trend_bar_muted" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="THU"
+                                android:textSize="11sp"
+                                android:textColor="@color/on_surface_variant" />
+                        </LinearLayout>
+
+                        <!-- FRI -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="bottom|center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/barFri"
+                                android:layout_width="28dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_trend_bar_muted" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="FRI"
+                                android:textSize="11sp"
+                                android:textColor="@color/on_surface_variant" />
+                        </LinearLayout>
+
+                        <!-- SAT -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="bottom|center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/barSat"
+                                android:layout_width="28dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_trend_bar_muted" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="SAT"
+                                android:textSize="11sp"
+                                android:textColor="@color/on_surface_variant" />
+                        </LinearLayout>
+
+                        <!-- SUN -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:gravity="bottom|center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/barSun"
+                                android:layout_width="28dp"
+                                android:layout_height="20dp"
+                                android:background="@drawable/bg_trend_bar_muted" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="SUN"
+                                android:textSize="11sp"
+                                android:textColor="@color/on_surface_variant" />
+                        </LinearLayout>
+
+                    </LinearLayout>
 
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Top Spending List -->
-            <LinearLayout
+            <!-- Top Spending title -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginBottom="@dimen/spacing_lg">
+                android:text="Top Spending"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="@color/on_surface"
+                android:layout_marginBottom="@dimen/spacing_md" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/summary_top_spending"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/on_surface"
-                    android:layout_marginBottom="@dimen/spacing_md" />
+            <!-- Top Spending list -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_lg"
+                android:background="#e8e8e8"
+                app:cardBackgroundColor="@color/surface_container_low"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rvTopSpending"
                     android:layout_width="match_parent"
+                    android:background="#e8e8e8"
                     android:layout_height="wrap_content"
+                    android:padding="@dimen/spacing_md"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+            </com.google.android.material.card.MaterialCardView>
 
-            </LinearLayout>
+            <!-- Spending Insight -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_lg"
+                app:cardBackgroundColor="@color/insight_bg"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_lg">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_lightbulb"
+                        app:tint="@color/primary"
+                        android:contentDescription="Insight icon"
+                        android:layout_marginEnd="@dimen/spacing_md" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Spending Insight"
+                            android:textStyle="bold"
+                            android:textColor="@color/on_surface"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/spacing_xs"
+                            android:text="You spent 15% more on Dining than last week. Consider home cooking twice more this week to save ~₫300,000."
+                            android:textColor="@color/on_surface_variant"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
-
     </ScrollView>
 
 </LinearLayout>

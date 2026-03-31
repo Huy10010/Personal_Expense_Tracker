@@ -19,17 +19,18 @@
             android:layout_height="match_parent"
             android:orientation="horizontal"
             android:gravity="center"
-            android:paddingStart="@dimen/spacing_lg"
+
             android:paddingEnd="@dimen/spacing_lg">
 
             <!-- Title -->
             <TextView
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
                 android:gravity="left"
                 android:layout_weight="1"
                 android:text="@string/nav_home"
-                android:textColor="@color/black"
+                android:textColor="@color/primary"
                 android:textSize="@dimen/text_2xl"
                 android:textStyle="bold" />
 
@@ -185,15 +186,15 @@
 
     </ScrollView>
 
-    <!-- FAB for Adding Expense -->
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabAddExpense"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end|bottom"
-        android:layout_margin="@dimen/spacing_lg"
-        android:src="@drawable/ic_add"
-        app:tint="@color/white"
-        app:backgroundTint="#4E61B6" />
+<!--    &lt;!&ndash; FAB for Adding Expense &ndash;&gt;-->
+<!--    <com.google.android.material.floatingactionbutton.FloatingActionButton-->
+<!--        android:id="@+id/fabAddExpense"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="end|bottom"-->
+<!--        android:layout_margin="@dimen/spacing_lg"-->
+<!--        android:src="@drawable/ic_add"-->
+<!--        app:tint="@color/white"-->
+<!--        app:backgroundTint="#4E61B6" />-->
 
 </LinearLayout>

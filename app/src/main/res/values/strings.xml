@@ -1,6 +1,7 @@
 <resources>
     <!-- App -->
     <string name="app_name">Personal Expense Tracker</string>
+    <string name="unknown_category">Unknown</string>
     
     <!-- Bottom Navigation -->
     <string name="nav_home">Home</string>
