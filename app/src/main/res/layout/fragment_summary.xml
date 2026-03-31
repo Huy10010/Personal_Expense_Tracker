@@ -7,7 +7,7 @@
     android:background="@color/background">
 
     <!-- Top App Bar -->
-    <androidx.appcompat.widget.AppCompatToolbar
+    <androidx.appcompat.widget.Toolbar
         android:layout_width="match_parent"
         android:layout_height="@dimen/app_bar_height"
         android:background="@color/surface"
@@ -113,7 +113,7 @@
                                 android:layout_width="16dp"
                                 android:layout_height="16dp"
                                 android:src="@drawable/ic_summary"
-                                android:tint="@color/secondary"
+                                app:tint="@color/secondary"
                                 android:contentDescription="Trend icon" />
 
                             <TextView

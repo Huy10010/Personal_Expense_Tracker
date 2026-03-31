@@ -48,7 +48,7 @@
             android:contentDescription="@string/onboard_hero_icon_description"
             android:scaleType="centerInside"
             android:src="@drawable/ic_wallet_primary"
-            android:tint="@color/primary" />
+            app:tint="@color/primary" />
 
         <!-- Title -->
         <TextView
@@ -110,7 +110,7 @@
                     android:contentDescription="@string/onboard_feature_1_icon_description"
                     android:src="@drawable/ic_add_circle"
                     android:scaleType="centerInside"
-                    android:tint="@color/primary" />
+                    app:tint="@color/primary" />
 
             </FrameLayout>
 
@@ -150,7 +150,7 @@
                     android:contentDescription="@string/onboard_feature_2_icon_description"
                     android:src="@drawable/ic_category"
                     android:scaleType="centerInside"
-                    android:tint="@color/primary" />
+                    app:tint="@color/primary" />
 
             </FrameLayout>
 
@@ -189,7 +189,7 @@
                     android:contentDescription="@string/onboard_feature_3_icon_description"
                     android:src="@drawable/ic_pie_chart"
                     android:scaleType="centerInside"
-                    android:tint="@color/primary" />
+                    app:tint="@color/primary" />
 
             </FrameLayout>
 

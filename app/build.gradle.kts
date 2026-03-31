@@ -30,6 +30,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+        isCoreLibraryDesugaringEnabled = true
     }
     kotlinOptions {
         jvmTarget = "11"
@@ -71,6 +72,9 @@ dependencies {
     
     // DataStore
     implementation("androidx.datastore:datastore-preferences:1.0.0")
+    
+    // Core Library Desugaring (for Java 8 APIs on minSdk < 26)
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.3")
     
     // Testing
     testImplementation(libs.junit)
