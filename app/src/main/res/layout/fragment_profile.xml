@@ -1,212 +1,142 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_background">
+    android:orientation="vertical"
+    android:background="@color/background">
 
+    <!-- Top App Bar -->
+    <androidx.appcompat.widget.AppCompatToolbar
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/app_bar_height"
+        android:background="@color/surface"
+        app:title="@string/profile_title"
+        app:titleTextColor="@color/primary"
+        app:navigationIcon="@drawable/ic_back" />
+
+    <!-- Scrollable Content -->
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/spacing_large">
+            android:padding="@dimen/spacing_lg">
 
-            <!-- Profile Title -->
-            <TextView
-                android:id="@+id/tvProfileTitle"
+            <!-- Profile Hero Section -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/profile"
-                android:textSize="@dimen/text_size_title"
-                android:textColor="@color/color_text_primary"
-                android:textStyle="bold"
-                android:layout_marginBottom="@dimen/spacing_large" />
+                android:layout_height="160dp"
+                android:layout_marginBottom="@dimen/spacing_lg"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="@dimen/elevation_level_3">
 
-            <!-- Statistics Cards -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="@dimen/spacing_large">
-
-                <!-- Total Expenses Card -->
-                <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="@dimen/spacing_small"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="@dimen/card_elevation"
-                    app:cardBackgroundColor="@color/color_surface">
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/spacing_lg">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
                         android:orientation="vertical"
-                        android:padding="@dimen/spacing_medium">
+                        android:gravity="center">
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Total"
-                            android:textColor="@color/color_text_secondary"
-                            android:textSize="@dimen/text_size_body"
-                            android:layout_marginBottom="@dimen/spacing_small" />
+                            android:text="@string/profile_account_holder"
+                            android:textColor="@color/on_primary"
+                            android:alpha="0.8"
+                            android:textSize="13sp" />
 
                         <TextView
-                            android:id="@+id/tvTotalExpenses"
+                            android:id="@+id/tvUserName"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="0"
-                            android:textColor="@color/color_text_primary"
-                            android:textSize="@dimen/text_size_headline"
-                            android:textStyle="bold" />
+                            android:text="Alex Sterling"
+                            android:textColor="@color/white"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="@dimen/spacing_sm" />
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="expenses"
-                            android:textColor="@color/color_text_secondary"
-                            android:textSize="@dimen/text_size_caption" />
+                            android:text="@string/profile_member_since"
+                            android:textColor="@color/on_primary"
+                            android:alpha="0.9"
+                            android:textSize="13sp"
+                            android:layout_marginTop="@dimen/spacing_sm" />
+
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
 
-                <!-- Total Spent Card -->
-                <androidx.cardview.widget.CardView
-                    android:layout_width="0dp"
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Settings List -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/surface_container_low"
+                app:cardCornerRadius="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    app:cardCornerRadius="@dimen/card_corner_radius"
-                    app:cardElevation="@dimen/card_elevation"
-                    app:cardBackgroundColor="@color/color_surface">
+                    android:orientation="vertical">
 
+                    <!-- Settings Header -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/spacing_medium">
+                        android:orientation="vertical">
 
-                        <TextView
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Spent"
-                            android:textColor="@color/color_text_secondary"
-                            android:textSize="@dimen/text_size_body"
-                            android:layout_marginBottom="@dimen/spacing_small" />
+                            android:orientation="horizontal"
+                            android:padding="@dimen/spacing_lg"
+                            android:gravity="center_vertical">
 
-                        <TextView
-                            android:id="@+id/tvTotalSpent"
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/profile_settings"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/secondary"
+                                android:letterSpacing="0.05" />
+
+                        </LinearLayout>
+
+                        <!-- Divider -->
+                        <View
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="₫ 0"
-                            android:textColor="@color/color_text_primary"
-                            android:textSize="@dimen/text_size_headline"
-                            android:textStyle="bold" />
+                            android:layout_height="1dp"
+                            android:background="@color/outline_variant" />
+
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
-            </LinearLayout>
 
-            <!-- Categories Section -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Categories"
-                android:textColor="@color/color_text_primary"
-                android:textSize="@dimen/text_size_subtitle"
-                android:textStyle="bold"
-                android:layout_marginBottom="@dimen/spacing_medium" />
+                    <!-- Settings Items RecyclerView -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvSettings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
-            <!-- Categories RecyclerView -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvCategories"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_large" />
+                </LinearLayout>
 
-            <!-- Add Category Section -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Add New Category"
-                android:textColor="@color/color_text_primary"
-                android:textSize="@dimen/text_size_subtitle"
-                android:textStyle="bold"
-                android:layout_marginBottom="@dimen/spacing_medium" />
+            </com.google.android.material.card.MaterialCardView>
 
-            <!-- Category Name Input -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_medium"
-                app:boxBackgroundColor="@color/color_surface">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etCategoryName"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Category name"
-                    android:inputType="text" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Category Icon Input -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_medium"
-                app:boxBackgroundColor="@color/color_surface">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etCategoryIcon"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Category icon (emoji)"
-                    android:inputType="text" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Category Color Input -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_medium"
-                app:boxBackgroundColor="@color/color_surface">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etCategoryColor"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="Color (hex: #RRGGBB)"
-                    android:inputType="text" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Add Category Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAddCategory"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Add Category"
-                android:layout_marginBottom="@dimen/spacing_large" />
-
-            <!-- Empty State -->
-            <LinearLayout
-                android:id="@+id/emptyStateLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="No categories found"
-                    android:textAlignment="center"
-                    android:textColor="@color/color_text_secondary"
-                    android:textSize="@dimen/text_size_body" />
-            </LinearLayout>
         </LinearLayout>
+
     </ScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+
+</LinearLayout>

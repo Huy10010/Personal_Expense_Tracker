@@ -36,26 +36,14 @@ class ProfileFragment : Fragment() {
         val factory = ProfileViewModelFactory(app.expenseRepository, app.categoryRepository)
         viewModel = ViewModelProvider(this, factory).get(ProfileViewModel::class.java)
         
-        // Setup RecyclerView
+        // Setup RecyclerView for settings
         setupRecyclerView()
         
         // Observe UI state
         viewModel.uiState.observe(viewLifecycleOwner) { state ->
-            // Update statistics
-            binding.tvTotalExpenses.text = state.totalExpenses.toString()
-            binding.tvTotalSpent.text = String.format("₫ %.0f", state.totalSpent)
-            
-            // Update categories
-            // In a real implementation, you would submit list to adapter
-            
-            // Show/hide empty state
-            if (state.categories.isEmpty()) {
-                binding.emptyStateLayout.visibility = View.VISIBLE
-                binding.rvCategories.visibility = View.GONE
-            } else {
-                binding.emptyStateLayout.visibility = View.GONE
-                binding.rvCategories.visibility = View.VISIBLE
-            }
+            // Update user name display
+            // TODO: Get actual user name from ViewModel
+            binding.tvUserName.text = "User Name"
         }
         
         // Handle errors
@@ -71,31 +59,12 @@ class ProfileFragment : Fragment() {
                 viewModel.clearSuccessMessage()
             }
         }
-        
-        // Setup add category button
-        binding.btnAddCategory.setOnClickListener {
-            val name = binding.etCategoryName.text.toString()
-            val icon = binding.etCategoryIcon.text.toString()
-            val color = binding.etCategoryColor.text.toString()
-            
-            if (name.isNotBlank()) {
-                viewModel.updateNewCategoryName(name)
-                viewModel.updateNewCategoryIcon(icon.ifEmpty { "📁" })
-                viewModel.updateNewCategoryColor(color.ifEmpty { "#036b61" })
-                viewModel.addNewCategory()
-                
-                // Clear inputs
-                binding.etCategoryName.text?.clear()
-                binding.etCategoryIcon.text?.clear()
-                binding.etCategoryColor.text?.clear()
-            }
-        }
     }
 
     private fun setupRecyclerView() {
-        binding.rvCategories.apply {
+        binding.rvSettings.apply {
             layoutManager = LinearLayoutManager(requireContext())
-            // Adapter will be set up later with data
+            // Settings adapter will be set up here
         }
     }
 
