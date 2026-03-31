@@ -57,6 +57,10 @@
     <color name="outline_variant">#D4C7BE</color>
     <color name="outline">#79747E</color>
     
+    <!-- Material Design 3 - On Surface Colors -->
+    <color name="on_surface">#1C1B1F</color>
+    <color name="on_surface_variant">#49454E</color>
+    
     <!-- Legacy colors (kept for compatibility) -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
