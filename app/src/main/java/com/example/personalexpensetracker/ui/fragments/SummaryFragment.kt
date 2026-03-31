@@ -6,13 +6,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.personalexpensetracker.PersonalExpenseTrackerApplication
 import com.example.personalexpensetracker.databinding.FragmentSummaryBinding
 import com.example.personalexpensetracker.presentation.viewmodels.SummaryPeriod
 import com.example.personalexpensetracker.presentation.viewmodels.SummaryViewModel
 import com.example.personalexpensetracker.presentation.viewmodels.SummaryViewModelFactory
-import java.time.format.DateTimeFormatter
 
 class SummaryFragment : Fragment() {
 
@@ -45,23 +43,6 @@ class SummaryFragment : Fragment() {
         viewModel.uiState.observe(viewLifecycleOwner) { state ->
             // Update total spent
             binding.tvTotalSpent.text = String.format("₫ %.0f", state.totalSpent)
-            
-            // Update highest spending day
-            if (state.highestSpendingDay != null) {
-                val formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy")
-                binding.tvHighestDay.text = "${state.highestSpendingDay.date.format(formatter)} - ₫ ${String.format("%.0f", state.highestSpendingDay.amount)}"
-            } else {
-                binding.tvHighestDay.text = "No data"
-            }
-            
-            // Show/hide empty state
-            if (state.expenses.isEmpty()) {
-                binding.emptyStateLayout.visibility = View.VISIBLE
-                binding.rvCategoryBreakdown.visibility = View.GONE
-            } else {
-                binding.emptyStateLayout.visibility = View.GONE
-                binding.rvCategoryBreakdown.visibility = View.VISIBLE
-            }
         }
         
         // Handle errors
@@ -73,17 +54,14 @@ class SummaryFragment : Fragment() {
     }
 
     private fun setupPeriodButtons() {
-        binding.btnDaily.setOnClickListener {
-            viewModel.setPeriod(SummaryPeriod.DAILY)
-        }
-        binding.btnWeekly.setOnClickListener {
+        binding.btn7Days.setOnClickListener {
             viewModel.setPeriod(SummaryPeriod.WEEKLY)
         }
-        binding.btnMonthly.setOnClickListener {
+        binding.btn30Days.setOnClickListener {
             viewModel.setPeriod(SummaryPeriod.MONTHLY)
         }
-        binding.btnYearly.setOnClickListener {
-            viewModel.setPeriod(SummaryPeriod.YEARLY)
+        binding.btnAllTime.setOnClickListener {
+            viewModel.setPeriod(SummaryPeriod.ALL)
         }
     }
 

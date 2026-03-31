@@ -1,176 +1,212 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/color_background">
+    android:orientation="vertical"
+    android:background="@color/background">
 
+    <!-- Top App Bar -->
+    <androidx.appcompat.widget.AppCompatToolbar
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/app_bar_height"
+        android:background="@color/surface"
+        app:title="@string/summary_title"
+        app:titleTextColor="@color/primary"
+        app:navigationIcon="@drawable/ic_menu" />
+
+    <!-- Scrollable Content -->
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/spacing_large">
+            android:padding="@dimen/spacing_lg">
 
-            <!-- Summary Title -->
-            <TextView
-                android:id="@+id/tvSummaryTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/summary"
-                android:textSize="@dimen/text_size_title"
-                android:textColor="@color/color_text_primary"
-                android:textStyle="bold"
-                android:layout_marginBottom="@dimen/spacing_large" />
-
-            <!-- Period Selector -->
+            <!-- Period Selector Chips -->
             <LinearLayout
-                android:id="@+id/periodSelector"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="@dimen/spacing_large">
+                android:gravity="center"
+                android:spacing="@dimen/spacing_sm"
+                android:layout_marginBottom="@dimen/spacing_lg">
 
                 <Button
-                    android:id="@+id/btnDaily"
+                    android:id="@+id/btn7Days"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
                     android:layout_weight="1"
-                    android:text="Daily"
-                    android:layout_marginEnd="@dimen/spacing_small"
-                    style="?attr/materialButtonOutlinedStyle" />
+                    android:text="7 Days"
+                    android:textColor="@color/on_primary"
+                    android:background="@drawable/shape_button_primary" />
 
                 <Button
-                    android:id="@+id/btnWeekly"
+                    android:id="@+id/btn30Days"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
                     android:layout_weight="1"
-                    android:text="Weekly"
-                    android:layout_marginEnd="@dimen/spacing_small"
-                    style="?attr/materialButtonOutlinedStyle" />
+                    android:text="30 Days"
+                    android:textColor="@color/on_surface_variant"
+                    android:background="@drawable/shape_chip" />
 
                 <Button
-                    android:id="@+id/btnMonthly"
+                    android:id="@+id/btnAllTime"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
                     android:layout_weight="1"
-                    android:text="Monthly"
-                    android:layout_marginEnd="@dimen/spacing_small"
-                    style="?attr/materialButtonOutlinedStyle" />
+                    android:text="All Time"
+                    android:textColor="@color/on_surface_variant"
+                    android:background="@drawable/shape_chip" />
 
-                <Button
-                    android:id="@+id/btnYearly"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Yearly"
-                    style="?attr/materialButtonOutlinedStyle" />
             </LinearLayout>
 
-            <!-- Total Spending Card -->
-            <androidx.cardview.widget.CardView
+            <!-- Total Spending Hero Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_marginBottom="@dimen/spacing_lg"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="@dimen/elevation_level_3">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="@dimen/spacing_lg">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/summary_total_spent"
+                            android:textColor="@color/on_primary"
+                            android:alpha="0.8"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvTotalSpent"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="₫4,520,000"
+                            android:textColor="@color/white"
+                            android:textSize="36sp"
+                            android:textStyle="bold"
+                            android:layout_marginTop="@dimen/spacing_sm" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginTop="@dimen/spacing_sm">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:src="@drawable/ic_summary"
+                                android:tint="@color/secondary"
+                                android:contentDescription="Trend icon" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/summary_trend"
+                                android:textColor="@color/secondary"
+                                android:textSize="13sp"
+                                android:layout_marginStart="@dimen/spacing_xs" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Category Breakdown Section -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_large"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="@dimen/card_elevation"
-                app:cardBackgroundColor="@color/color_surface">
+                android:layout_marginBottom="@dimen/spacing_lg"
+                app:cardBackgroundColor="@color/surface_container_low"
+                app:cardCornerRadius="12dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="@dimen/spacing_large">
+                    android:padding="@dimen/spacing_lg">
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Total Spent"
-                        android:textColor="@color/color_text_secondary"
-                        android:textSize="@dimen/text_size_body"
-                        android:layout_marginBottom="@dimen/spacing_small" />
+                        android:text="@string/summary_breakdown"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/on_surface"
+                        android:layout_marginBottom="@dimen/spacing_lg" />
 
-                    <TextView
-                        android:id="@+id/tvTotalSpent"
+                    <!-- Donut Chart Placeholder -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:layout_marginBottom="@dimen/spacing_lg"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="120dp"
+                            android:layout_height="120dp"
+                            android:src="@drawable/ic_summary"
+                            android:contentDescription="Chart placeholder" />
+
+                    </FrameLayout>
+
+                    <!-- Category Legend -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvCategoryBreakdown"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="₫ 0"
-                        android:textColor="@color/color_text_primary"
-                        android:textSize="@dimen/text_size_headline"
-                        android:textStyle="bold" />
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
 
-            <!-- Highest Spending Day -->
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_large"
-                app:cardCornerRadius="@dimen/card_corner_radius"
-                app:cardElevation="@dimen/card_elevation"
-                app:cardBackgroundColor="@color/color_surface">
+            </com.google.android.material.card.MaterialCardView>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/spacing_large">
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Highest Spending Day"
-                        android:textColor="@color/color_text_secondary"
-                        android:textSize="@dimen/text_size_body"
-                        android:layout_marginBottom="@dimen/spacing_small" />
-
-                    <TextView
-                        android:id="@+id/tvHighestDay"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="No data"
-                        android:textColor="@color/color_text_primary"
-                        android:textSize="@dimen/text_size_body" />
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Category Breakdown Title -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Category Breakdown"
-                android:textColor="@color/color_text_primary"
-                android:textSize="@dimen/text_size_subtitle"
-                android:textStyle="bold"
-                android:layout_marginBottom="@dimen/spacing_medium" />
-
-            <!-- Category Breakdown RecyclerView -->
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvCategoryBreakdown"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/spacing_large" />
-
-            <!-- Empty State -->
+            <!-- Top Spending List -->
             <LinearLayout
-                android:id="@+id/emptyStateLayout"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:gravity="center"
-                android:visibility="gone">
+                android:layout_marginBottom="@dimen/spacing_lg">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="No expenses found"
-                    android:textAlignment="center"
-                    android:textColor="@color/color_text_secondary"
-                    android:textSize="@dimen/text_size_body" />
+                    android:text="@string/summary_top_spending"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/on_surface"
+                    android:layout_marginBottom="@dimen/spacing_md" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvTopSpending"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
             </LinearLayout>
+
         </LinearLayout>
+
     </ScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+
+</LinearLayout>
