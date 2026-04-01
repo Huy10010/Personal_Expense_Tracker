@@ -1,8 +1,8 @@
 # 📚 Personal Expense Tracker - Documentation Index
 
-**Last Updated:** March 31, 2026  
-**Version:** 2.0  
-**Project Status:** Implementation
+**Last Updated:** April 1, 2026  
+**Version:** 2.1  
+**Project Status:** Complete - Ready for Testing
 
 ---
 
@@ -466,6 +466,58 @@ docs/
 - ✅ Learning project architecture
 - ✅ Code review preparation
 - ✅ Student learning Android
+
+---
+
+## 🚀 Running the App
+
+### **HowToRun.md** - Complete Execution Guide
+**Purpose:** Step-by-step guide to build and run the app  
+**Audience:** Developers, QA, Evaluators  
+**File Size:** ~17 KB (763 lines)
+
+**Contains:**
+- ✅ 4 Methods to run the app (Android Studio, CLI, Emulator, Physical device)
+- ✅ System requirements and prerequisites
+- ✅ Complete setup instructions (Java, SDK, Android Studio)
+- ✅ Step-by-step for each running method
+- ✅ Troubleshooting section with 7 common issues
+- ✅ Performance benchmarks
+- ✅ Reference commands and environment variables
+- ✅ Post-run verification checklist
+- ✅ Feature testing guide
+
+**Quick Start (Recommended):**
+```
+1. Open project in Android Studio
+2. Wait for Gradle sync
+3. Create/select Android emulator
+4. Click Run → Select emulator → OK
+5. App launches and shows Home screen
+```
+
+**Alternative (Command Line):**
+```bash
+./gradlew clean
+./gradlew assembleDebug
+./gradlew installDebug
+adb shell am start -n com.example.personalexpensetracker/.ui.MainActivity
+```
+
+**When to Read:**
+- First time running the project
+- Setting up development environment
+- Troubleshooting build/runtime issues
+- Preparing for demo or evaluation
+- Testing on physical device
+
+**Methods Covered:**
+| Method | Difficulty | Speed | Best For |
+|--------|-----------|-------|----------|
+| Android Studio | Easy | Medium | Beginners, most developers |
+| Command Line | Medium | Slow | CI/CD, scripting |
+| Emulator | Easy | Slow | Testing, no physical device |
+| Physical Device | Medium | Fast | Real testing, performance |
 
 ---
 
