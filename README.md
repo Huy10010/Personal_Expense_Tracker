@@ -351,16 +351,12 @@ interface ExpenseRepository {
     suspend fun getExpensesByCategory(categoryId: Long): List<Expense>
     suspend fun getExpensesByDateRange(startDate: String, endDate: String): List<Expense>
     fun getExpensesByDateRangeFlow(startDate: String, endDate: String): Flow<List<Expense>>
-    fun searchExpensesByDescription(query: String): Flow<List<Expense>>
     
     // Aggregations
     suspend fun getTotalSpending(): Double
     suspend fun getTotalSpendingByCategory(categoryId: Long): Double
     suspend fun getTotalSpendingByDateRange(startDate: String, endDate: String): Double
     suspend fun getExpenseCount(): Int
-    
-    // Update
-    suspend fun updateExpense(expense: Expense)
     
     // Delete
     suspend fun deleteExpense(expense: Expense)
@@ -382,9 +378,6 @@ interface CategoryRepository {
     suspend fun getAllCategories(): List<Category>
     suspend fun getPredefinedCategories(): List<Category>
     
-    // Update
-    suspend fun updateCategory(category: Category)
-    
     // Delete
     suspend fun deleteCategory(category: Category)
 }
@@ -402,9 +395,6 @@ interface ExpenseDao {
     
     @Insert
     suspend fun insertExpenses(expenses: List<Expense>)
-    
-    @Update
-    suspend fun updateExpense(expense: Expense)
     
     @Delete
     suspend fun deleteExpense(expense: Expense)
@@ -544,6 +534,41 @@ CREATE INDEX idx_expenses_date_categoryId ON expenses(date, categoryId);
 
 ## 🚀 How to Run
 
+> **📖 For comprehensive step-by-step instructions, see [HowToRun.md](HowToRun.md)**
+> 
+> The dedicated guide includes:
+> - 4 different running methods (Android Studio, CLI, Emulator, Physical device)
+> - Complete system requirements and setup
+> - Detailed troubleshooting with 7 common issues
+> - Performance benchmarks
+> - Command reference
+
+### Quick Start (Android Studio - Recommended)
+
+**Fastest way to get the app running:**
+
+1. **Open Project**
+   ```bash
+   # Open Android Studio, then File → Open → Select PersonalExpenseTracker
+   ```
+
+2. **Wait for Gradle Sync**
+   - You'll see "Gradle Sync in progress..." notification
+   - Wait until ✅ "Gradle Sync Successful"
+
+3. **Create/Select Emulator**
+   - Click **Device Manager** (right panel)
+   - Select an emulator or click **Create Device**
+   - Click ▶️ Play button to start
+
+4. **Run App**
+   - Click **Run** button (▶️ green triangle)
+   - Select your emulator/device
+   - Wait for "App installed" message
+   - App launches automatically
+
+**Result:** Home screen appears with empty expense list ✅
+
 ### Prerequisites
 
 - **Android Studio:** Koala or later
@@ -592,49 +617,28 @@ Android Studio will automatically detect and suggest Gradle sync. Click "Sync No
 ./gradlew lint
 ```
 
-### Running the App
+### Command Line Alternative
 
-#### Method 1: Using Android Studio
-
-1. **Create/Select Emulator:**
-   - Tools → Device Manager → Create Virtual Device
-   - Select API 24+ (Android 7.0+)
-   - Create and start device
-
-2. **Run App:**
-   - Click "Run" button (▶️) in toolbar
-   - Select your emulator/device
-   - App launches automatically
-
-#### Method 2: Using Gradle
+For developers preferring terminal:
 
 ```bash
-# Build and install debug APK
-./gradlew installDebug
+# Clean build
+./gradlew clean
 
-# Or build APK only
+# Build debug APK
 ./gradlew assembleDebug
-# Output: app/build/outputs/apk/debug/app-debug.apk
 
-# Install existing APK
-adb install app/build/outputs/apk/debug/app-debug.apk
-
-# Run on connected device
-adb shell am start -n com.example.personalexpensetracker/.MainActivity
-```
-
-#### Method 3: Using ADB
-
-```bash
-# If device/emulator is connected:
+# Install on emulator/device
 ./gradlew installDebug
 
-# Verify installation
-adb shell pm list packages | grep personalexpensetracker
+# Launch app
+adb shell am start -n com.example.personalexpensetracker/.ui.MainActivity
 
-# Uninstall
-adb uninstall com.example.personalexpensetracker
+# View logs
+adb logcat -s PersonalExpenseTracker
 ```
+
+**See [HowToRun.md](HowToRun.md) for all 4 running methods and detailed troubleshooting.**
 
 ### First Run
 
